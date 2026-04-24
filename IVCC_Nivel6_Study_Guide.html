@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IVCC Guyana – Español Nivel 6 – Guía de Estudio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d1117;color:#e6edf3}
+#topnav{background:#161b22;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid #c0392b;position:sticky;top:0;z-index:100}
+#topnav a{color:#e6edf3;text-decoration:none;padding:6px 11px;border-radius:6px;font-size:13px;font-weight:600;transition:background .2s;cursor:pointer}
+#topnav a:hover,#topnav a.active{background:#c0392b;color:#fff}
+.section{display:none;min-height:80vh;padding:28px 20px;max-width:1000px;margin:0 auto}
+.section.active{display:block}
+h1{font-size:2rem;color:#e74c3c;margin-bottom:16px}
+h2{font-size:1.5rem;color:#c0392b;margin:22px 0 10px}
+h3{font-size:1.15rem;color:#e67e22;margin:16px 0 8px}
+p{margin-bottom:10px;line-height:1.6}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:18px;margin-bottom:14px}
+.card h3{margin-top:0}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.badge{background:#c0392b;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;transition:background .2s}
+.badge:hover{background:#e74c3c}
+.week-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.week-tab{background:#21262d;color:#e6edf3;border:1px solid #30363d;padding:7px 13px;border-radius:6px;cursor:pointer;font-size:13px;transition:background .2s}
+.week-tab.active,.week-tab:hover{background:#c0392b;color:#fff;border-color:#c0392b}
+.week-content{display:none}
+.week-content.active{display:block}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:#c0392b;color:#fff;padding:8px 10px;text-align:left;font-size:13px}
+td{padding:7px 10px;border:1px solid #30363d;font-size:13px;vertical-align:top}
+tr:nth-child(even) td{background:#1c2128}
+.rule-box{background:#1a2332;border-left:4px solid #3498db;padding:12px 16px;border-radius:6px;margin:10px 0}
+.example-box{background:#1a2a1a;border-left:4px solid #27ae60;padding:12px 16px;border-radius:6px;margin:10px 0;font-style:italic}
+.warning-box{background:#2a1a1a;border-left:4px solid #e74c3c;padding:12px 16px;border-radius:6px;margin:10px 0}
+.en-note{color:#8b949e;font-size:12px;font-style:italic;display:block;margin-top:2px}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.bilingual .es-side{background:#1a2332;border-left:4px solid #3498db;padding:10px 14px;border-radius:6px;font-size:13px}
+.bilingual .en-side{background:#1a2a1a;border-left:4px solid #27ae60;padding:10px 14px;border-radius:6px;font-size:13px;color:#adb7c0}
+
+/* ===== FLASHCARDS ===== */
+.fc-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.fc-controls select{background:#21262d;color:#e6edf3;border:1px solid #30363d;padding:7px 10px;border-radius:6px;font-size:13px}
+.flip-scene{width:100%;max-width:520px;height:220px;perspective:900px;margin:0 auto 18px}
+.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-size:1.1rem}
+.flip-front{background:linear-gradient(135deg,#c0392b,#8e1a1a);color:#fff}
+.flip-back{background:linear-gradient(135deg,#1a6b3c,#27ae60);color:#fff;transform:rotateY(180deg)}
+.fc-nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.fc-nav button,.btn{background:#c0392b;color:#fff;border:none;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px;transition:background .2s}
+.btn:hover,.fc-nav button:hover{background:#e74c3c}
+.btn-blue{background:#2980b9}.btn-blue:hover{background:#3498db}
+.btn-green{background:#27ae60}.btn-green:hover{background:#2ecc71}
+.btn-gray{background:#444}.btn-gray:hover{background:#555}
+#fcProgress{text-align:center;color:#aaa;font-size:13px;margin-top:8px}
+
+/* ===== KAHOOT ===== */
+#kahootStart{text-align:center;padding:40px}
+#kahootStart h2{font-size:2rem;color:#e74c3c;margin-bottom:16px}
+#kahootGame{display:none}
+#kQuestion{font-size:1.3rem;font-weight:700;margin-bottom:18px;color:#f39c12;text-align:center}
+#kOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto 20px}
+.kopt{padding:14px 16px;border-radius:8px;border:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s}
+#kTimer{text-align:center;font-size:1.1rem;color:#f39c12;margin-bottom:10px}
+#kProgress{text-align:center;color:#aaa;margin-bottom:8px;font-size:13px}
+#kFeedback{text-align:center;padding:12px;border-radius:8px;font-weight:700;margin-top:10px;display:none}
+#kahootFinal{display:none;text-align:center;padding:40px}
+
+/* ===== QUIZ ===== */
+.quiz-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.quiz-cat-btn{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px;transition:background .2s}
+.quiz-cat-btn:hover,.quiz-cat-btn.active{background:#c0392b;color:#fff}
+.quiz-area{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px}
+.qopt{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:10px 14px;border-radius:6px;cursor:pointer;margin:6px 0;font-size:14px;text-align:left;transition:background .2s;width:100%}
+.qopt:hover{background:#2d3748}
+.qopt.correct{background:#1a6b3c;border-color:#27ae60;color:#fff}
+.qopt.wrong{background:#6b1a1a;border-color:#e74c3c;color:#fff}
+#qExplanation{background:#1a2332;border-left:4px solid #3498db;padding:12px;border-radius:6px;margin-top:12px;display:none}
+
+/* ===== COMPARISON TABLES ===== */
+.comp-section{margin-bottom:24px}
+.comp-section h3{color:#e74c3c;font-size:1.2rem;margin-bottom:10px;border-bottom:2px solid #c0392b;padding-bottom:6px}
+.comp-table{width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden}
+.comp-table thead tr th{background:#8b1a1a;color:#fff;padding:12px 16px;font-size:14px;font-weight:700;width:50%}
+.comp-table tbody tr td{padding:10px 16px;font-size:13px;vertical-align:top;border-bottom:1px solid #30363d;border-right:1px solid #30363d;line-height:1.5}
+.comp-table tbody tr:nth-child(odd) td{background:#1c2128}
+.comp-table tbody tr:nth-child(even) td{background:#161b22}
+.comp-table tbody tr:last-child td{border-bottom:none}
+.comp-table td:last-child{border-right:none}
+.comp-en{color:#8b949e;font-style:italic;font-size:12px}
+
+/* ===== CONJUGATION TABLES ===== */
+.conj-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.conj-tab{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s}
+.conj-tab:hover,.conj-tab.active{background:#6a0dad;color:#fff;border-color:#6a0dad}
+.conj-content{display:none}
+.conj-content.active{display:block}
+.conj-title{font-size:1.1rem;color:#e67e22;font-weight:700;margin-bottom:12px;padding:8px 12px;background:#1c1030;border-radius:6px;border-left:4px solid #6a0dad}
+.conj-table-wrap{overflow-x:auto;margin-bottom:16px}
+.conj-table{width:100%;border-collapse:collapse;min-width:500px}
+.conj-table thead tr{background:#4a0080}
+.conj-table thead th{color:#fff;padding:10px 12px;font-size:13px;text-align:center;font-weight:700}
+.conj-table thead th:first-child{text-align:left}
+.conj-table tbody tr:nth-child(odd){background:#1c1030}
+.conj-table tbody tr:nth-child(even){background:#150c25}
+.conj-table td{padding:8px 12px;font-size:13px;text-align:center;border:1px solid #3d1a6e}
+.conj-table td:first-child{text-align:left;font-weight:700}
+.pron-yo{color:#e74c3c}
+.pron-tu{color:#3498db}
+.pron-el{color:#2ecc71}
+.pron-nos{color:#f39c12}
+.pron-vos{color:#9b59b6}
+.pron-ell{color:#1abc9c}
+.conj-note{font-size:12px;color:#aaa;margin-top:8px;font-style:italic;padding:6px 10px;background:#21262d;border-radius:4px}
+
+/* ===== MODISMOS GRID ===== */
+.mod-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.mod-tab{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s}
+.mod-tab:hover,.mod-tab.active{background:#e67e22;color:#fff;border-color:#e67e22}
+.mod-content{display:none}
+.mod-content.active{display:block}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.mod-card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;border-top:3px solid #e67e22}
+.mod-expr{font-weight:700;color:#f39c12;font-size:14px;display:block;margin-bottom:4px}
+.mod-en{color:#3498db;font-size:12px;display:block;margin-bottom:6px;font-style:italic}
+.mod-es-def{color:#aaa;font-size:12px;display:block;margin-bottom:8px}
+.mod-ex{color:#e6edf3;font-size:12px;display:block;border-top:1px solid #30363d;padding-top:8px;font-style:italic}
+
+/* ===== PRACTICE ===== */
+.prac-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.prac-tab{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 13px;border-radius:6px;cursor:pointer;font-size:12px}
+.prac-tab.active,.prac-tab:hover{background:#c0392b;color:#fff}
+.prac-content{display:none}
+.prac-content.active{display:block}
+.fill-group{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:14px}
+.fill-group p{font-size:14px;line-height:2}
+.fill-group h4{color:#e67e22;margin-bottom:8px;font-size:14px}
+input[type=text]{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:4px 8px;border-radius:4px;font-size:13px;width:140px}
+.ans-key{background:#1a2a1a;border-left:4px solid #27ae60;padding:10px 14px;border-radius:6px;display:none;margin-top:10px;font-size:13px}
+.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.trans-box{background:#21262d;border:1px solid #30363d;border-radius:6px;padding:10px;margin:6px 0;font-size:13px}
+.trans-input{width:100%;background:#0d1117;border:1px solid #30363d;color:#e6edf3;padding:8px;border-radius:4px;font-size:13px;margin-top:6px;resize:vertical;min-height:48px}
+
+/* ===== SENTENCES ===== */
+.sent-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.sent-tab{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:7px 13px;border-radius:6px;cursor:pointer;font-size:12px}
+.sent-tab.active,.sent-tab:hover{background:#c0392b;color:#fff}
+.sent-content{display:none}
+.sent-content.active{display:block}
+
+/* ===== CHAT ===== */
+#chatBox{background:#0d1117;border:1px solid #30363d;border-radius:10px;height:360px;overflow-y:auto;padding:14px;margin-bottom:10px}
+.msg-bot{background:#1a2332;padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:14px;max-width:85%}
+.msg-user{background:#2a1a2a;padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:14px;max-width:85%;margin-left:auto;text-align:right}
+#chatInput{width:calc(100% - 80px);background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:9px 12px;border-radius:6px;font-size:14px}
+
+@media(max-width:700px){
+  #kOptions{grid-template-columns:1fr}
+  .bilingual{grid-template-columns:1fr}
+  .mod-grid{grid-template-columns:1fr 1fr}
+  .conj-table{font-size:11px}
+}
+@media(max-width:480px){.mod-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="topnav">
+ <a href="javascript:void(0)" onclick="showSection('home')">🏠 Inicio</a>
+ <a href="javascript:void(0)" onclick="showSection('summaries')">📚 Semanas</a>
+ <a href="javascript:void(0)" onclick="showSection('flashcards')">🃏 Flashcards</a>
+ <a href="javascript:void(0)" onclick="showSection('kahoot')">🎮 Kahoot</a>
+ <a href="javascript:void(0)" onclick="showSection('quiz')">❓ Quizzes</a>
+ <a href="javascript:void(0)" onclick="showSection('comparisons')">⚖️ Comparaciones</a>
+ <a href="javascript:void(0)" onclick="showSection('practice')">✏️ Práctica</a>
+ <a href="javascript:void(0)" onclick="showSection('conjugations')">🔤 Conjugaciones</a>
+ <a href="javascript:void(0)" onclick="showSection('idioms')">💬 Modismos</a>
+ <a href="javascript:void(0)" onclick="showSection('sentences')">📝 Oraciones</a>
+ <a href="javascript:void(0)" onclick="showSection('chat')">🤖 Tutor</a>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<h1>🇪🇸 IVCC Guyana – Español Nivel 6</h1>
+<p style="color:#aaa;margin-bottom:20px">Prof. Francisco Rugama Hernández · Guía de Estudio Interactiva</p>
+<div class="badge-row">
+ <span class="badge" onclick="showSection('summaries')">📚 Semanas</span>
+ <span class="badge" onclick="showSection('flashcards')">🃏 Flashcards</span>
+ <span class="badge" onclick="showSection('kahoot')">🎮 Kahoot</span>
+ <span class="badge" onclick="showSection('quiz')">❓ Quizzes</span>
+ <span class="badge" onclick="showSection('comparisons')">⚖️ Comparaciones</span>
+ <span class="badge" onclick="showSection('practice')">✏️ Práctica</span>
+ <span class="badge" onclick="showSection('conjugations')">🔤 Conjugaciones</span>
+ <span class="badge" onclick="showSection('idioms')">💬 Modismos</span>
+ <span class="badge" onclick="showSection('sentences')">📝 Oraciones</span>
+ <span class="badge" onclick="showSection('chat')">🤖 Tutor</span>
+</div>
+<div class="card">
+<h3>📋 Contenido del Nivel 6</h3>
+<table><tr><th>Semana</th><th>Tema Principal</th><th>English</th></tr>
+<tr><td>1</td><td>Correlación temporal · Cambios ortográficos · Verbos irregulares</td><td>Sequence of tenses · Spelling changes · Irregular verbs</td></tr>
+<tr><td>2</td><td>Pronombres personales (tónicos, átonos, reflexivos)</td><td>Personal pronouns (stressed, unstressed, reflexive)</td></tr>
+<tr><td>3</td><td>Subjuntivo con verbos de opinión negativos</td><td>Subjunctive with negative opinion verbs</td></tr>
+<tr><td>4</td><td>Aunque / Por más que + Indicativo / Subjuntivo</td><td>Even though + Indicative / Subjunctive</td></tr>
+<tr><td>5</td><td>Prefijos y sufijos</td><td>Prefixes and suffixes</td></tr>
+<tr><td>6</td><td>Estilo indirecto (Reported Speech)</td><td>Indirect speech / Reported speech</td></tr>
+<tr><td>7</td><td>Modismos – Zunsún</td><td>Idiomatic expressions</td></tr>
+<tr><td>8</td><td>Acentuación: sílabas, agudas, llanas, esdrújulas, diptongos</td><td>Accentuation: syllable stress rules, diphthongs</td></tr>
+<tr><td>9</td><td>Acentuación: tilde diacrítica</td><td>Accent marks that distinguish meaning</td></tr>
+<tr><td>10</td><td>Ejercicios de ortografía: acentuación completa</td><td>Spelling practice: complete accentuation review</td></tr>
+<tr><td>11</td><td>Abreviaturas, siglas y acrónimos</td><td>Abbreviations, acronyms and initialisms</td></tr>
+</table>
+</div>
+</div>
+
+<!-- SUMMARIES SECTION -->
+<div id="summaries" class="section">
+<h1>📚 Resúmenes por Semana</h1>
+<div class="week-tabs">
+ <span class="week-tab active" onclick="showWeek('w1',this)">S1</span>
+ <span class="week-tab" onclick="showWeek('w2',this)">S2</span>
+ <span class="week-tab" onclick="showWeek('w3',this)">S3</span>
+ <span class="week-tab" onclick="showWeek('w4',this)">S4</span>
+ <span class="week-tab" onclick="showWeek('w5',this)">S5</span>
+ <span class="week-tab" onclick="showWeek('w6',this)">S6</span>
+ <span class="week-tab" onclick="showWeek('w7',this)">S7</span>
+ <span class="week-tab" onclick="showWeek('w8',this)">S8</span>
+ <span class="week-tab" onclick="showWeek('w9',this)">S9</span>
+ <span class="week-tab" onclick="showWeek('w10',this)">S10</span>
+ <span class="week-tab" onclick="showWeek('w11',this)">S11</span>
+</div>
+
+<!-- SEMANA 1 -->
+<div id="w1" class="week-content active">
+<h2>Semana 1: Correlación Temporal · Cambios Ortográficos · Verbos Irregulares</h2>
+<div class="bilingual">
+<div class="es-side"><strong>¿Qué es?</strong> La correlación temporal establece la secuencia correcta de tiempos verbales entre la oración principal y la oración subordinada.</div>
+<div class="en-side"><strong>What is it?</strong> The sequence of tenses establishes the correct relationship between verb tenses in the main clause and the subordinate clause.</div>
+</div>
+<div class="card">
+<h3>⏱️ Correlación de Tiempos Verbales</h3>
+<table>
+<tr><th>Oración Principal</th><th>Oración Subordinada</th><th>Ejemplo / Example</th></tr>
+<tr><td>Presente / Futuro</td><td>Presente Subjuntivo</td><td>Quiero que <em>vengas</em> → <span class="en-note">I want you to come</span></td></tr>
+<tr><td>Pretérito Indefinido / Imperfecto</td><td>Imperfecto Subjuntivo</td><td>Quería que <em>vinieras</em> → <span class="en-note">I wanted you to come</span></td></tr>
+<tr><td>Condicional</td><td>Imperfecto Subjuntivo</td><td>Querría que <em>vinieras</em> → <span class="en-note">I would want you to come</span></td></tr>
+<tr><td>Si + Presente Indicativo</td><td>Futuro / Presente</td><td>Si tengo tiempo, <em>vendré</em> → <span class="en-note">If I have time, I will come</span></td></tr>
+<tr><td>Si + Imperfecto Subjuntivo</td><td>Condicional</td><td>Si tuviera tiempo, <em>iría</em> → <span class="en-note">If I had time, I would go</span></td></tr>
+<tr><td>Si + Pluscuamperfecto Subjuntivo</td><td>Condicional Perfecto</td><td>Si hubiera tenido tiempo, <em>habría ido</em> → <span class="en-note">If I had had time, I would have gone</span></td></tr>
+</table>
+</div>
+<div class="card">
+<h3>✏️ Cambios Ortográficos <span class="en-note">Spelling Changes to Preserve Pronunciation</span></h3>
+<table>
+<tr><th>Terminación</th><th>Cambio / Change</th><th>Cuándo / When</th><th>Ejemplo / Example</th></tr>
+<tr><td>-car</td><td>c → qu</td><td>Ante -e (pretérito yo / Before -e)</td><td>tocar → <em>toqué</em>, buscar → <em>busqué</em></td></tr>
+<tr><td>-gar</td><td>g → gu</td><td>Ante -e (pretérito yo)</td><td>llegar → <em>llegué</em>, pagar → <em>pagué</em></td></tr>
+<tr><td>-zar</td><td>z → c</td><td>Ante -e (pretérito yo)</td><td>empezar → <em>empecé</em>, cruzar → <em>crucé</em></td></tr>
+<tr><td>-ger/-gir</td><td>g → j</td><td>Ante -a, -o (presente yo)</td><td>coger → <em>cojo</em>, dirigir → <em>dirijo</em></td></tr>
+<tr><td>-guir</td><td>gu → g</td><td>Ante -a, -o (presente yo)</td><td>seguir → <em>sigo</em>, conseguir → <em>consigo</em></td></tr>
+<tr><td>vocal + -cer/-cir</td><td>c → zc</td><td>Ante -o (presente yo)</td><td>conocer → <em>conozco</em>, parecer → <em>parezco</em></td></tr>
+<tr><td>-uir</td><td>añade -y-</td><td>Ante a, e, o (presente)</td><td>construir → <em>construyo</em>, huir → <em>huyo</em></td></tr>
+</table>
+</div>
+</div>
+
+<!-- SEMANA 2 -->
+<div id="w2" class="week-content">
+<h2>Semana 2: Pronombres Personales</h2>
+<div class="bilingual">
+<div class="es-side"><strong>Tipos:</strong> tónicos (stressed), átonos (unstressed) y reflexivos.</div>
+<div class="en-side"><strong>Types:</strong> Stressed pronouns (used as subjects/after prepositions), unstressed pronouns (direct/indirect objects), and reflexive pronouns.</div>
+</div>
+<div class="card">
+<h3>🎯 Pronombres Tónicos (Stressed Pronouns)</h3>
+<p><span class="en-note">Used as subject or after prepositions. Special forms after prep: mí, ti, sí (not yo, tú, él).</span></p>
+<table>
+<tr><th>Sujeto</th><th>Tras preposición</th><th>Ejemplo</th><th>English</th></tr>
+<tr><td>yo</td><td>mí</td><td>Para <strong>mí</strong>, esto es fácil.</td><td>For me, this is easy.</td></tr>
+<tr><td>tú</td><td>ti</td><td>Esto es para <strong>ti</strong>.</td><td>This is for you.</td></tr>
+<tr><td>él/ella/Ud.</td><td>él/ella/Ud. / sí</td><td>Habla de <strong>sí</strong> mismo.</td><td>He talks about himself.</td></tr>
+<tr><td>nosotros/as</td><td>nosotros/as</td><td>Sin <strong>nosotros</strong> no hay equipo.</td><td>Without us there's no team.</td></tr>
+<tr><td>ellos/ellas/Uds.</td><td>ellos/ellas/Uds. / sí</td><td>Todo es para <strong>ellos</strong>.</td><td>Everything is for them.</td></tr>
+</table>
+<div class="warning-box">⚠️ Con preposición "con": conmigo, contigo, consigo (not con mí/con ti)</div>
+</div>
+<div class="card">
+<h3>🔄 Pronombres Átonos (Unstressed / Object Pronouns)</h3>
+<p><span class="en-note">Go BEFORE the conjugated verb, or AFTER and attached to infinitive/gerund/imperative.</span></p>
+<table>
+<tr><th>Persona</th><th>CD (Direct Object)</th><th>CI (Indirect Object)</th><th>Ejemplo</th></tr>
+<tr><td>yo</td><td>me</td><td>me</td><td><strong>Me</strong> llaman. <strong>Me</strong> dan el libro.</td></tr>
+<tr><td>tú</td><td>te</td><td>te</td><td><strong>Te</strong> veo. <strong>Te</strong> traigo algo.</td></tr>
+<tr><td>él/ella/Ud.</td><td>lo/la</td><td>le → <strong>se</strong> (before lo/la)</td><td><strong>Lo</strong> veo. <strong>Le</strong> doy/<strong>Se lo</strong> doy</td></tr>
+<tr><td>nosotros</td><td>nos</td><td>nos</td><td><strong>Nos</strong> ven. <strong>Nos</strong> hablan.</td></tr>
+<tr><td>ellos/Uds.</td><td>los/las</td><td>les → <strong>se</strong></td><td><strong>Los</strong> veo. <strong>Se lo</strong> digo.</td></tr>
+</table>
+<div class="rule-box">🔑 Regla clave: le + lo/la/los/las → <strong>se lo/la/los/las</strong><br><span class="en-note">Key rule: When CI (le/les) comes before CD (lo/la/los/las), le/les → se</span><br>Le doy el libro → <strong>Se lo</strong> doy.</div>
+</div>
+</div>
+
+<!-- SEMANA 3 -->
+<div id="w3" class="week-content">
+<h2>Semana 3: Subjuntivo con Verbos de Opinión</h2>
+<div class="bilingual">
+<div class="es-side">Los verbos de opinión (creer, pensar, opinar) usan indicativo en afirmativo pero subjuntivo en negativo.</div>
+<div class="en-side">Opinion verbs (to think, believe, consider) take the indicative in affirmative sentences but the subjunctive when negated.</div>
+</div>
+<div class="card">
+<h3>💭 Regla Fundamental / Core Rule</h3>
+<table>
+<tr><th>Estructura / Structure</th><th>Modo / Mood</th><th>Ejemplo / Example</th></tr>
+<tr><td>Creo que / Pienso que / Opino que</td><td>Indicativo <span class="en-note">(Indicative)</span></td><td>Creo que ella <strong>es</strong> inteligente.</td></tr>
+<tr><td>No creo que / No pienso que</td><td>Subjuntivo <span class="en-note">(Subjunctive)</span></td><td>No creo que ella <strong>sea</strong> difícil.</td></tr>
+<tr><td>¿Crees que...? (doubt implied)</td><td>Subjuntivo</td><td>¿Crees que <strong>venga</strong>?</td></tr>
+<tr><td>¿Crees que...? (genuine question)</td><td>Indicativo</td><td>¿Crees que <strong>viene</strong>?</td></tr>
+</table>
+<div class="example-box">✅ Pienso que el examen <strong>es</strong> fácil. (I think the exam is easy.)<br>❌→✅ No pienso que el examen <strong>sea</strong> fácil. (I don't think it's easy.)</div>
+</div>
+<div class="card">
+<h3>🔧 Imperativo Afirmativo + Negativo</h3>
+<p><span class="en-note">The affirmative imperative has its own forms; the negative imperative uses present subjunctive.</span></p>
+<table>
+<tr><th>Pronombre</th><th>Imperativo Afirmativo</th><th>Imperativo Negativo</th></tr>
+<tr><td>tú</td><td>habla / come / vive</td><td>no hables / no comas / no vivas</td></tr>
+<tr><td>Ud.</td><td>hable / coma / viva</td><td>no hable / no coma / no viva</td></tr>
+<tr><td>nosotros</td><td>hablemos / comamos / vivamos</td><td>no hablemos / no comamos</td></tr>
+<tr><td>Uds.</td><td>hablen / coman / vivan</td><td>no hablen / no coman / no vivan</td></tr>
+</table>
+</div>
+</div>
+
+<!-- SEMANA 4 -->
+<div id="w4" class="week-content">
+<h2>Semana 4: Aunque / Por más que + Indicativo / Subjuntivo</h2>
+<div class="bilingual">
+<div class="es-side">"Aunque" puede ir con indicativo (hecho real) o subjuntivo (hipótesis). "Por más que" siempre va con subjuntivo.</div>
+<div class="en-side">"Aunque" (even though/even if) takes the indicative for known facts and the subjunctive for hypotheses. "Por más que" (no matter how much) always takes the subjunctive.</div>
+</div>
+<div class="card">
+<h3>⚖️ Aunque + Indicativo vs Subjuntivo</h3>
+<table>
+<tr><th>Aunque + Indicativo</th><th>Aunque + Subjuntivo</th></tr>
+<tr><td>Hecho real y conocido</td><td>Hipótesis, posibilidad futura</td></tr>
+<tr><td><span class="en-note">Real, known fact</span></td><td><span class="en-note">Hypothesis, future possibility</span></td></tr>
+<tr><td>Aunque <strong>llueve</strong>, salgo.</td><td>Aunque <strong>llueva</strong>, saldré.</td></tr>
+<tr><td><span class="en-note">Even though it's raining, I'm going out.</span></td><td><span class="en-note">Even if it rains, I'll go out.</span></td></tr>
+<tr><td>Aunque <strong>estaba</strong> cansado, trabajó.</td><td>Aunque no <strong>sea</strong> fácil, lo haré.</td></tr>
+<tr><td><span class="en-note">Even though he was tired, he worked.</span></td><td><span class="en-note">Even if it isn't easy, I'll do it.</span></td></tr>
+</table>
+</div>
+<div class="card">
+<h3>📌 Por más que + Subjuntivo (always)</h3>
+<div class="example-box">Por más que <strong>estudies</strong>, no aprobarás sin descansar. → <span class="en-note">No matter how much you study, you won't pass without resting.</span><br>Por más que <strong>lo intente</strong>, no lo consigo. → <span class="en-note">No matter how much I try, I can't manage it.</span></div>
+</div>
+</div>
+
+<!-- SEMANA 5 -->
+<div id="w5" class="week-content">
+<h2>Semana 5: Prefijos y Sufijos</h2>
+<div class="bilingual">
+<div class="es-side">Los prefijos se añaden al inicio de una palabra para cambiar su significado. Los sufijos se añaden al final.</div>
+<div class="en-side">Prefixes are added to the beginning of a word to change its meaning. Suffixes are added to the end.</div>
+</div>
+<div class="card">
+<h3>📌 Prefijos Principales / Key Prefixes</h3>
+<table>
+<tr><th>Prefijo</th><th>Significado</th><th>English</th><th>Ejemplos</th></tr>
+<tr><td>a- / an-</td><td>negación / falta</td><td>not, without</td><td>amoral, apolítico, anormal</td></tr>
+<tr><td>anti-</td><td>contra</td><td>against</td><td>antivirus, anticonstitucional</td></tr>
+<tr><td>des-</td><td>negación / acción inversa</td><td>un-, reverse</td><td>deshacer, despeinar, desterrar</td></tr>
+<tr><td>ex-</td><td>que ha dejado de ser</td><td>former, ex-</td><td>exministro, exnovio</td></tr>
+<tr><td>re-</td><td>repetición; intensificación</td><td>re-, again</td><td>rehacer, recalentar</td></tr>
+<tr><td>pre-</td><td>antes de</td><td>before, pre-</td><td>preescolar, prehistoria</td></tr>
+<tr><td>sub-</td><td>debajo de, inferior</td><td>under, sub-</td><td>submarino, subterráneo</td></tr>
+<tr><td>super- / hiper-</td><td>encima, exceso</td><td>super, hyper</td><td>supermercado, hipertenso</td></tr>
+<tr><td>ultra- / archi-</td><td>más allá, extremo</td><td>ultra, arch</td><td>ultraligero, archifamoso</td></tr>
+<tr><td>inter-</td><td>entre</td><td>inter-, between</td><td>internacional, intercambio</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>🔤 Sufijos / Suffixes</h3>
+<table>
+<tr><th>Tipo / Type</th><th>Sufijos</th><th>Significado / Meaning</th><th>Ejemplos</th></tr>
+<tr><td>Aumentativos</td><td>-azo/a, -ón/-ona, -ote/-ota</td><td>Large, intense</td><td>perrazo, sillón, gafotas</td></tr>
+<tr><td>Diminutivos</td><td>-ito/-ita, -illo/-illa, -ín/-ina</td><td>Small, affectionate</td><td>casita, perrillo, tontín</td></tr>
+<tr><td>Peyorativos</td><td>-ucho/-ucha, -uco/-uca, -ajo/-aja</td><td>Negative/derogatory</td><td>casucha, pequeñucho, latinajo</td></tr>
+<tr><td>Adverbios</td><td>-mente</td><td>-ly (manner)</td><td>rápidamente, felizmente</td></tr>
+<tr><td>Superlativo absoluto</td><td>-ísimo/-ísima</td><td>Very, extremely</td><td>carísimo, facilísima</td></tr>
+<tr><td>Acción/resultado</td><td>-ción/-sión, -miento</td><td>-tion, -ment</td><td>construcción, pensamiento</td></tr>
+<tr><td>Persona/agente</td><td>-or/-ora, -ista, -ero/-era</td><td>-er, -ist, -or</td><td>profesor, pianista, cartero</td></tr>
+</table>
+</div>
+</div>
+
+<!-- SEMANA 6 -->
+<div id="w6" class="week-content">
+<h2>Semana 6: Estilo Indirecto (Reported Speech)</h2>
+<div class="bilingual">
+<div class="es-side">El estilo indirecto reporta lo que alguien dijo usando "que" y cambiando tiempos verbales, pronombres y expresiones de tiempo.</div>
+<div class="en-side">Reported speech reports what someone said using "that" (que) and shifting verb tenses, pronouns, and time expressions.</div>
+</div>
+<div class="card">
+<h3>⏰ Cambio de Tiempos / Tense Backshift</h3>
+<table>
+<tr><th>Estilo Directo</th><th>Estilo Indirecto</th><th>English Equivalent</th></tr>
+<tr><td>Presente → "Tengo hambre"</td><td>Imperfecto → dijo que <strong>tenía</strong> hambre</td><td>he said he was hungry</td></tr>
+<tr><td>Futuro → "Vendré mañana"</td><td>Condicional → dijo que <strong>vendría</strong></td><td>he said he would come</td></tr>
+<tr><td>Pretérito Indefinido → "Llegué"</td><td>Pluscuamperfecto → dijo que <strong>había llegado</strong></td><td>he said he had arrived</td></tr>
+<tr><td>Imperfecto → "Comía"</td><td>Imperfecto → dijo que <strong>comía</strong> (no change)</td><td>he said he was eating</td></tr>
+<tr><td>Imperativo → "¡Ven!"</td><td>Imperfecto Subj. → dijo que <strong>fuera</strong></td><td>he told me to go</td></tr>
+<tr><td>Pres. Subjuntivo → "Quiero que vengas"</td><td>Imperf. Subj. → dijo que quería que <strong>fuera</strong></td><td>he said he wanted me to go</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>📅 Cambios de Expresiones / Time & Place Shifts</h3>
+<table>
+<tr><th>Directo</th><th>Indirecto</th><th>English</th></tr>
+<tr><td>hoy</td><td>ese día / aquel día</td><td>today → that day</td></tr>
+<tr><td>mañana</td><td>al día siguiente</td><td>tomorrow → the next day</td></tr>
+<tr><td>ayer</td><td>el día anterior</td><td>yesterday → the day before</td></tr>
+<tr><td>aquí</td><td>allí / allá</td><td>here → there</td></tr>
+<tr><td>ahora</td><td>entonces / en ese momento</td><td>now → then</td></tr>
+<tr><td>esta semana</td><td>esa semana</td><td>this week → that week</td></tr>
+</table>
+</div>
+</div>
+
+<!-- SEMANA 7 -->
+<div id="w7" class="week-content">
+<h2>Semana 7: Modismos – Zunsún</h2>
+<div class="bilingual">
+<div class="es-side">Los modismos son expresiones cuyo significado no puede deducirse literalmente. Son esenciales para sonar natural en español.</div>
+<div class="en-side">Idioms are expressions whose meaning cannot be deduced literally. They are essential for sounding natural in Spanish.</div>
+</div>
+<div class="card">
+<h3>🗣️ Modismos Clave / Key Idioms</h3>
+<table>
+<tr><th>Expresión</th><th>Significado</th><th>English Meaning</th><th>Ejemplo</th></tr>
+<tr><td>Meter la pata</td><td>Cometer un error</td><td>To put one's foot in it / to make a mistake</td><td>He metido la pata con lo que dije.</td></tr>
+<tr><td>Dar en el blanco</td><td>Acertar; tener razón</td><td>To hit the nail on the head</td><td>Has dado en el blanco con esa respuesta.</td></tr>
+<tr><td>Echar una mano</td><td>Ayudar a alguien</td><td>To lend a hand / to help</td><td>¿Puedes echarme una mano con esto?</td></tr>
+<tr><td>Ponerse las pilas</td><td>Ponerse a trabajar con energía</td><td>To get one's act together / to buckle down</td><td>Tienes que ponerte las pilas para el examen.</td></tr>
+<tr><td>Írsele la olla</td><td>Volverse loco</td><td>To lose one's mind / to go crazy</td><td>Se le ha ido la olla completamente.</td></tr>
+<tr><td>Comerse el coco</td><td>Pensar demasiado en algo</td><td>To overthink / to rack one's brain</td><td>Para de comerte el coco, no es para tanto.</td></tr>
+</table>
+<p style="margin-top:10px;color:#aaa;font-size:13px">→ Ver sección <strong>Modismos</strong> para la lista completa con inglés y ejemplos.</p>
+</div>
+</div>
+
+<!-- SEMANA 8 -->
+<div id="w8" class="week-content">
+<h2>Semana 8: Acentuación – Reglas Básicas</h2>
+<div class="bilingual">
+<div class="es-side">La acentuación determina en qué sílaba recae el acento tónico (stress) y si se escribe con tilde (written accent mark).</div>
+<div class="en-side">Accentuation determines which syllable carries the spoken stress and whether a written accent mark (tilde) is needed.</div>
+</div>
+<div class="card">
+<h3>📊 Las 4 Categorías / The 4 Categories</h3>
+<table>
+<tr><th>Categoría</th><th>Sílaba tónica</th><th>Llevan tilde cuando…</th><th>English Rule</th><th>Ejemplos</th></tr>
+<tr><td><strong>Agudas</strong></td><td>Última</td><td>Terminan en -n, -s o vocal</td><td>Stress on LAST syllable; accent if ends in n, s, or vowel</td><td>salón, compás, café, mamá</td></tr>
+<tr><td><strong>Llanas</strong></td><td>Penúltima</td><td>NO terminan en -n, -s o vocal</td><td>Stress on 2nd-to-last; accent if does NOT end in n, s, or vowel</td><td>árbol, lápiz, fácil, cárcel</td></tr>
+<tr><td><strong>Esdrújulas</strong></td><td>Antepenúltima</td><td>SIEMPRE (always)</td><td>Stress on 3rd-to-last; ALWAYS get accent</td><td>médico, rápido, música, cómico</td></tr>
+<tr><td><strong>Sobreesdrújulas</strong></td><td>Antes de la antepenúltima</td><td>SIEMPRE (always)</td><td>Stress before 3rd-to-last; ALWAYS get accent</td><td>cuéntaselo, dímelo, cómpraselo</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>🔗 Diptongos, Hiatos y Triptongos</h3>
+<table>
+<tr><th>Concepto</th><th>Definición</th><th>English</th><th>Ejemplos</th></tr>
+<tr><td>Diptongo</td><td>2 vocales en la MISMA sílaba (VF+VD o VD+VF)</td><td>Two vowels in same syllable (never break)</td><td>ai-re, gua-po, dieu-te</td></tr>
+<tr><td>Hiato</td><td>2 vocales en SÍLABAS DISTINTAS</td><td>Two vowels in separate syllables</td><td>le-ón, pa-ís, Ra-úl</td></tr>
+<tr><td>Triptongo</td><td>3 vocales en la misma sílaba (VD+VF+VD)</td><td>Three vowels in same syllable</td><td>a-mái-gual-mos, buey</td></tr>
+</table>
+<div class="warning-box">⚠️ Vocal débil (i/u) tónica en hiato SIEMPRE lleva tilde: pa-ís, Ra-úl, ba-úl<br><span class="en-note">A stressed weak vowel (i/u) next to another vowel always gets a written accent.</span></div>
+</div>
+</div>
+
+<!-- SEMANA 9 -->
+<div id="w9" class="week-content">
+<h2>Semana 9: Tilde Diacrítica</h2>
+<div class="bilingual">
+<div class="es-side">La tilde diacrítica distingue dos palabras que se escriben igual pero tienen diferente significado o función gramatical.</div>
+<div class="en-side">The diacritical accent mark distinguishes between two words that are spelled the same but have different meanings or grammatical functions.</div>
+</div>
+<div class="card">
+<h3>🔑 Pares Diacríticos / Diacritical Pairs</h3>
+<table>
+<tr><th>Con tilde / With accent</th><th>Sin tilde / Without accent</th></tr>
+<tr><td><strong>él</strong> = pronombre personal (he) — <em>Él llegó primero.</em></td><td><strong>el</strong> = artículo (the) — <em>El libro es mío.</em></td></tr>
+<tr><td><strong>tú</strong> = pronombre (you) — <em>Tú sabes la respuesta.</em></td><td><strong>tu</strong> = posesivo (your) — <em>Tu libro está aquí.</em></td></tr>
+<tr><td><strong>mí</strong> = pronombre tras prep. (me) — <em>Es para mí.</em></td><td><strong>mi</strong> = posesivo (my) — <em>Mi casa es grande.</em></td></tr>
+<tr><td><strong>sé</strong> = verbo saber (I know) / ser (be!) — <em>Sé la verdad. Sé bueno.</em></td><td><strong>se</strong> = pronombre reflexivo/impersonal — <em>Se llama Ana.</em></td></tr>
+<tr><td><strong>sí</strong> = afirmación (yes) / reflexivo (himself) — <em>Sí, claro. Habla de sí mismo.</em></td><td><strong>si</strong> = condicional (if) — <em>Si llueve, me quedo.</em></td></tr>
+<tr><td><strong>dé</strong> = verbo dar (give) — <em>Espero que me dé el libro.</em></td><td><strong>de</strong> = preposición (of/from) — <em>Soy de Venezuela.</em></td></tr>
+<tr><td><strong>té</strong> = sustantivo (tea) — <em>Quiero un té.</em></td><td><strong>te</strong> = pronombre átono (you/yourself) — <em>Te llamo mañana.</em></td></tr>
+<tr><td><strong>más</strong> = adverbio cantidad (more) — <em>Quiero más café.</em></td><td><strong>mas</strong> = conjunción = pero — <em>Vine, mas llegué tarde.</em></td></tr>
+<tr><td><strong>aún</strong> = todavía (still/yet) — <em>Aún no ha llegado.</em></td><td><strong>aun</strong> = incluso (even) — <em>Aun sin dinero, fue.</em></td></tr>
+<tr><td><strong>por qué</strong> = interrogativo (why) — <em>¿Por qué no viniste?</em></td><td><strong>porque</strong> = conjunción causal (because) — <em>No vine porque estaba enfermo.</em></td></tr>
+<tr><td><strong>porqué</strong> = sustantivo (the reason) — <em>Explica el porqué.</em></td><td><strong>que</strong> = conjunción / relativo — <em>Creo que sí.</em></td></tr>
+</table>
+</div>
+</div>
+
+<!-- SEMANA 10 -->
+<div id="w10" class="week-content">
+<h2>Semana 10: Repaso de Acentuación</h2>
+<div class="card">
+<h3>🔁 Resumen completo de reglas / Full Summary</h3>
+<div class="rule-box">
+<strong>1. Aguda</strong> (stress en última): tilde si termina en N, S o vocal → sa<strong>lón</strong>, com<strong>pás</strong>, ca<strong>fé</strong><br>
+<strong>2. Llana</strong> (stress en penúltima): tilde si NO termina en N, S o vocal → <strong>á</strong>rbol, <strong>lá</strong>piz, <strong>cá</strong>rcel<br>
+<strong>3. Esdrújula</strong> (stress en antepenúltima): SIEMPRE tilde → <strong>mé</strong>dico, <strong>rá</strong>pido<br>
+<strong>4. Sobreesdrújula</strong> (antes de antepenúltima): SIEMPRE tilde → cu<strong>é</strong>ntaselo<br>
+<strong>5. Hiato</strong> VD tónica: SIEMPRE tilde → pa<strong>í</strong>s, Ra<strong>ú</strong>l<br>
+<strong>6. Diacrítica</strong>: él/el · tú/tu · mí/mi · sé/se · sí/si · dé/de · té/te · más/mas · aún/aun
+</div>
+<div class="card">
+<h3>✏️ Ejercicio de clasificación</h3>
+<table>
+<tr><th>Palabra</th><th>Categoría</th><th>¿Lleva tilde?</th></tr>
+<tr><td>examen</td><td>Llana (ex-<strong>a</strong>-men)</td><td>No (termina en n)</td></tr>
+<tr><td>televisión</td><td>Aguda (te-le-vi-si-<strong>ón</strong>)</td><td>Sí (termina en n)</td></tr>
+<tr><td>simpático</td><td>Esdrújula (sim-<strong>pá</strong>-ti-co)</td><td>Sí (siempre)</td></tr>
+<tr><td>crisis</td><td>Llana (<strong>cri</strong>-sis)</td><td>No (termina en s)</td></tr>
+<tr><td>café</td><td>Aguda (ca-<strong>fé</strong>)</td><td>Sí (termina en vocal)</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- SEMANA 11 -->
+<div id="w11" class="week-content">
+<h2>Semana 11: Abreviaturas, Siglas y Acrónimos</h2>
+<div class="bilingual">
+<div class="es-side">Tres formas distintas de acortar palabras o grupos de palabras en español.</div>
+<div class="en-side">Three distinct ways of shortening words or groups of words in Spanish.</div>
+</div>
+<div class="card">
+<h3>📋 Diferencias Fundamentales</h3>
+<table>
+<tr><th>Tipo / Type</th><th>Definición</th><th>English</th><th>Características</th><th>Ejemplos</th></tr>
+<tr><td><strong>Abreviatura</strong></td><td>Letras reducidas de una palabra</td><td>Abbreviation</td><td>Lleva punto; se lee la palabra completa</td><td>Sr. (Señor), pág. (página), etc.</td></tr>
+<tr><td><strong>Sigla</strong></td><td>Iniciales de varias palabras</td><td>Initialism</td><td>Sin punto; se deletrea letra por letra</td><td>ONU, FBI, PIB, DNA</td></tr>
+<tr><td><strong>Acrónimo</strong></td><td>Sigla que se pronuncia como palabra</td><td>Acronym</td><td>Se pronuncia como si fuera una palabra</td><td>SIDA, NASA, UNESCO, OVNI</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>📝 Siglas y Acrónimos Comunes</h3>
+<table>
+<tr><th>Sigla/Acrónimo</th><th>Significado en Español</th><th>English</th></tr>
+<tr><td>ONU</td><td>Organización de las Naciones Unidas</td><td>UN – United Nations</td></tr>
+<tr><td>OMS</td><td>Organización Mundial de la Salud</td><td>WHO – World Health Organization</td></tr>
+<tr><td>UNESCO</td><td>Org. para la Educación, Ciencia y Cultura</td><td>UNESCO</td></tr>
+<tr><td>SIDA</td><td>Síndrome de Inmunodeficiencia Adquirida</td><td>AIDS</td></tr>
+<tr><td>ADN</td><td>Ácido Desoxirribonucleico</td><td>DNA</td></tr>
+<tr><td>PIB</td><td>Producto Interno Bruto</td><td>GDP – Gross Domestic Product</td></tr>
+<tr><td>OVNI</td><td>Objeto Volador No Identificado</td><td>UFO</td></tr>
+<tr><td>NASA</td><td>National Aeronautics and Space Administration</td><td>NASA</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>📌 Abreviaturas Frecuentes</h3>
+<table>
+<tr><th>Abreviatura</th><th>Palabra completa</th><th>English</th></tr>
+<tr><td>Sr. / Sra. / Srta.</td><td>Señor / Señora / Señorita</td><td>Mr. / Mrs. / Miss</td></tr>
+<tr><td>Dr. / Dra.</td><td>Doctor / Doctora</td><td>Dr.</td></tr>
+<tr><td>Prof. / Profa.</td><td>Profesor / Profesora</td><td>Prof.</td></tr>
+<tr><td>pág. / págs.</td><td>página / páginas</td><td>p. / pp.</td></tr>
+<tr><td>etc.</td><td>etcétera</td><td>etc.</td></tr>
+<tr><td>p. ej.</td><td>por ejemplo</td><td>e.g.</td></tr>
+<tr><td>Av. / Avda.</td><td>Avenida</td><td>Ave.</td></tr>
+</table>
+</div>
+</div>
+
+</div><!-- /summaries -->
+
+<!-- FLASHCARDS -->
+<div id="flashcards" class="section">
+<h1>🃏 Flashcards Interactivas</h1>
+<div class="fc-controls">
+ <select id="deckSelect" onchange="loadDeck(this.value)">
+  <option value="correlacion">Correlación Temporal</option>
+  <option value="pronombres">Pronombres</option>
+  <option value="irregulares">Verbos Irregulares</option>
+  <option value="ortografia">Cambios Ortográficos</option>
+  <option value="prefijos">Prefijos y Sufijos</option>
+  <option value="modismos">Modismos</option>
+  <option value="acentuacion">Acentuación</option>
+  <option value="siglas">Siglas y Abreviaturas</option>
+ </select>
+ <button class="btn btn-blue" onclick="shuffleDeck()">🔀 Mezclar</button>
+</div>
+<div class="flip-scene">
+ <div id="flashcard" class="flip-card" onclick="flipCard()">
+  <div class="flip-front"><span id="fcFrontText"></span></div>
+  <div class="flip-back"><span id="fcBackText"></span></div>
+ </div>
+</div>
+<div id="fcProgress"></div>
+<div class="fc-nav">
+ <button onclick="prevCard()">◀ Anterior</button>
+ <button onclick="flipCard()">🔄 Voltear</button>
+ <button onclick="nextCard()">Siguiente ▶</button>
+</div>
+</div>
+
+<!-- KAHOOT -->
+<div id="kahoot" class="section">
+<div id="kahootStart">
+ <h2>🎮 Kahoot – Nivel 6</h2>
+ <p style="color:#aaa;margin-bottom:20px">25 preguntas · 20 segundos por pregunta · Puntos extra por velocidad</p>
+ <button class="btn" style="font-size:1.1rem;padding:14px 32px" onclick="startKahoot()">¡JUGAR!</button>
+</div>
+<div id="kahootGame">
+ <div id="kProgress"></div>
+ <div id="kTimer"></div>
+ <div id="kQuestion"></div>
+ <div id="kOptions"></div>
+ <div id="kFeedback"></div>
+</div>
+<div id="kahootFinal">
+ <h2>🏆 ¡Completado!</h2>
+ <div id="kFinalScore" style="font-size:2rem;color:#f39c12;margin:20px 0"></div>
+ <button class="btn" onclick="resetKahoot()">🔄 Jugar de nuevo</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+<h1>❓ Quizzes con Explicaciones</h1>
+<p style="color:#aaa;font-size:13px;margin-bottom:12px">8 preguntas por categoría · Retroalimentación inmediata en español e inglés</p>
+<div class="quiz-cats">
+ <button class="quiz-cat-btn active" onclick="startQuiz('correlacion',this)">Correlación Temporal</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('pronombres',this)">Pronombres</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('aunque',this)">Aunque / Por más que</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('subjuntivo',this)">Subjuntivo Opinión</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('prefijos',this)">Prefijos/Sufijos</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('acentuacion',this)">Acentuación</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('modismos',this)">Modismos</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('siglas',this)">Siglas/Abreviaturas</button>
+ <button class="quiz-cat-btn" onclick="startQuiz('estilo',this)">Estilo Indirecto</button>
+</div>
+<div class="quiz-area">
+ <div id="qInfo" style="color:#aaa;font-size:13px;margin-bottom:12px"></div>
+ <div id="qText" style="font-size:1.1rem;font-weight:700;margin-bottom:14px"></div>
+ <div id="qOpts"></div>
+ <div id="qExplanation"></div>
+ <div style="margin-top:14px;display:flex;gap:10px">
+  <button class="btn btn-blue" id="qNextBtn" onclick="nextQuizQ()" style="display:none">Siguiente ▶</button>
+  <button class="btn btn-green" id="qRestartBtn" onclick="startQuiz(currentQuizCat,null)" style="display:none">🔄 Reiniciar</button>
+ </div>
+</div>
+</div>
+
+<!-- COMPARISONS - proper table format -->
+<div id="comparisons" class="section">
+<h1>⚖️ Comparaciones de Conceptos</h1>
+
+<div class="comp-section">
+<h3>Aunque + Indicativo vs. Aunque + Subjuntivo</h3>
+<p style="color:#aaa;font-size:13px;margin-bottom:8px">"Aunque" = <em>even though / even if</em> — the mood depends on whether the information is known fact or hypothesis.</p>
+<table class="comp-table">
+<thead><tr><th>✅ Aunque + INDICATIVO (Real fact)</th><th>🔮 Aunque + SUBJUNTIVO (Hypothesis)</th></tr></thead>
+<tbody>
+<tr><td>Hecho real o conocido<span class="comp-en">A real or known fact — the speaker knows it's true</span></td><td>Hipótesis, posibilidad, situación futura<span class="comp-en">A hypothesis, possibility, or future situation</span></td></tr>
+<tr><td>Aunque <strong>llueve</strong>, salgo a correr.<span class="comp-en">Even though it's raining, I go for a run.</span></td><td>Aunque <strong>llueva</strong>, saldré de todas formas.<span class="comp-en">Even if it rains, I'll go out anyway.</span></td></tr>
+<tr><td>Aunque <strong>estaba</strong> cansado, siguió trabajando.<span class="comp-en">Even though he was tired, he kept working.</span></td><td>Aunque no <strong>sea</strong> fácil, lo intentaré.<span class="comp-en">Even if it isn't easy, I'll try.</span></td></tr>
+<tr><td>Aunque me lo <strong>dijiste</strong>, lo olvidé.<span class="comp-en">Even though you told me, I forgot.</span></td><td>Aunque me lo <strong>digas</strong> mil veces, no te creeré.<span class="comp-en">Even if you tell me a thousand times, I won't believe you.</span></td></tr>
+<tr><td>Connective: <em>even though, although</em> (certainty)</td><td>Connective: <em>even if</em> (uncertainty about whether it happens)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="comp-section">
+<h3>Pronombres Tónicos vs. Pronombres Átonos</h3>
+<p style="color:#aaa;font-size:13px;margin-bottom:8px">Spanish has two types of object pronouns — stressed (independent) and unstressed (clitics attached to verb).</p>
+<table class="comp-table">
+<thead><tr><th>🔵 Pronombres TÓNICOS (Stressed)</th><th>🔴 Pronombres ÁTONOS (Unstressed / Clitics)</th></tr></thead>
+<tbody>
+<tr><td>Sujeto: yo, tú, él, ella, nosotros…<span class="comp-en">Subject pronouns: I, you, he, she, we…</span></td><td>CD/CI: me, te, se, lo, la, le, nos, os, los, las<span class="comp-en">Direct/Indirect object pronouns: me, you, him, her…</span></td></tr>
+<tr><td>También con preposición: a mí, para ti, de él<span class="comp-en">Also after prepositions: to me, for you, of him</span></td><td>Van ANTES del verbo conjugado<span class="comp-en">Go BEFORE the conjugated verb</span></td></tr>
+<tr><td>Con prep.: yo→<strong>mí</strong>, tú→<strong>ti</strong>, sí mismo<span class="comp-en">Special forms after prepositions: mí, ti, sí</span></td><td>Van DESPUÉS e unidos al infinitivo/gerundio/imperativo<span class="comp-en">Go AFTER and attached to infinitives, gerunds, imperatives</span></td></tr>
+<tr><td>Esto es para <strong>mí</strong>. / Habla de <strong>él</strong>.<span class="comp-en">This is for me. / He talks about him.</span></td><td><strong>Me</strong> lo das. / dár<strong>melo</strong>. / dá<strong>me</strong>lo.<span class="comp-en">You give it to me. / to give it to me. / give it to me!</span></td></tr>
+<tr><td>Exception: con → conmigo, contigo, consigo</td><td>Exception: le + lo → <strong>se lo</strong> (le/les → se before lo/la)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="comp-section">
+<h3>Saber vs. Conocer</h3>
+<p style="color:#aaa;font-size:13px;margin-bottom:8px">Both mean "to know" but in very different contexts. A common error for English speakers!</p>
+<table class="comp-table">
+<thead><tr><th>🔵 SABER — to know (facts, how to)</th><th>🔴 CONOCER — to know (people, places, things)</th></tr></thead>
+<tbody>
+<tr><td>Conocimiento de información o hechos<span class="comp-en">Knowledge of information or facts</span></td><td>Familiaridad con personas, lugares o cosas<span class="comp-en">Familiarity with people, places, or things</span></td></tr>
+<tr><td>Habilidades: <strong>saber</strong> + infinitivo<span class="comp-en">Skills/abilities: saber + infinitive</span></td><td>Siempre con objeto directo (persona/lugar)<span class="comp-en">Always takes a direct object (person/place)</span></td></tr>
+<tr><td>Sé la respuesta. <span class="comp-en">(I know the answer.)</span></td><td>Conozco Madrid. <span class="comp-en">(I know Madrid.)</span></td></tr>
+<tr><td>Sé tocar la guitarra. <span class="comp-en">(I know how to play guitar.)</span></td><td>¿Conoces a María? <span class="comp-en">(Do you know María?)</span></td></tr>
+<tr><td>¿Sabes dónde vive? <span class="comp-en">(Do you know where he lives?)</span></td><td>Conocemos ese restaurante. <span class="comp-en">(We know that restaurant.)</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="comp-section">
+<h3>Estilo Directo vs. Estilo Indirecto</h3>
+<p style="color:#aaa;font-size:13px;margin-bottom:8px">Reported speech (estilo indirecto) requires tense backshift, pronoun changes, and time expression changes.</p>
+<table class="comp-table">
+<thead><tr><th>💬 Estilo DIRECTO (Direct Speech)</th><th>📋 Estilo INDIRECTO (Reported Speech)</th></tr></thead>
+<tbody>
+<tr><td>"Tengo hambre." (Presente)<span class="comp-en">"I'm hungry." (Present)</span></td><td>Dijo que <strong>tenía</strong> hambre. (Imperfecto)<span class="comp-en">He said he was hungry.</span></td></tr>
+<tr><td>"Vendré mañana." (Futuro)<span class="comp-en">"I'll come tomorrow."</span></td><td>Dijo que <strong>vendría</strong> al día siguiente. (Condicional)<span class="comp-en">He said he would come the next day.</span></td></tr>
+<tr><td>"Llegué ayer." (Indefinido)<span class="comp-en">"I arrived yesterday."</span></td><td>Dijo que <strong>había llegado</strong> el día anterior. (Plusc.)<span class="comp-en">He said he had arrived the day before.</span></td></tr>
+<tr><td>"¡Ven aquí!" (Imperativo)<span class="comp-en">"Come here!" (command)</span></td><td>Le dijo que <strong>fuera</strong> allí. (Imperf. Subj.)<span class="comp-en">He told him to go there.</span></td></tr>
+<tr><td>Comillas (" ") — cita textual<span class="comp-en">Quotation marks — exact words</span></td><td>Que + cambio de tiempos + cambios de pronombres/tiempo<span class="comp-en">que + tense shift + pronoun/time expression changes</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="comp-section">
+<h3>Por qué / Porque / Porqué / Por que</h3>
+<p style="color:#aaa;font-size:13px;margin-bottom:8px">Four forms that sound identical but have completely different uses — a classic orthography challenge!</p>
+<table class="comp-table">
+<thead><tr><th>Forma / Form</th><th>Uso / Use &amp; Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>¿Por qué?</strong> (2 words, accent on qué)</td><td>Interrogativo directo o indirecto — asks the reason<br><em>¿Por qué no viniste? / No sé por qué llora.</em><span class="comp-en">Why didn't you come? / I don't know why she's crying.</span></td></tr>
+<tr><td><strong>porque</strong> (1 word, no accent)</td><td>Conjunción causal — gives the reason, answers "por qué"<br><em>No vine porque estaba enfermo.</em><span class="comp-en">I didn't come because I was sick.</span></td></tr>
+<tr><td><strong>el porqué</strong> (1 word, accent, preceded by article)</td><td>Sustantivo (noun) = the reason, the cause<br><em>Quiero entender el porqué de su decisión.</em><span class="comp-en">I want to understand the reason behind his decision.</span></td></tr>
+<tr><td><strong>por que</strong> (2 words, no accent)</td><td>Prep. "por" + pronombre relativo "que" (rare in formal writing)<br><em>La razón por que lo hice. (= por la que)</em><span class="comp-en">The reason for which I did it.</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="comp-section">
+<h3>Indicativo vs. Subjuntivo — Cuándo usarlos</h3>
+<table class="comp-table">
+<thead><tr><th>🔵 INDICATIVO (Indicative)</th><th>🔴 SUBJUNTIVO (Subjunctive)</th></tr></thead>
+<tbody>
+<tr><td>Hechos reales, certeza<span class="comp-en">Real facts, certainty</span></td><td>Hipótesis, deseo, duda, emoción<span class="comp-en">Hypothesis, wish, doubt, emotion</span></td></tr>
+<tr><td>Creo que <strong>es</strong> verdad.<span class="comp-en">I think it's true.</span></td><td>No creo que <strong>sea</strong> verdad.<span class="comp-en">I don't think it's true.</span></td></tr>
+<tr><td>Sé que <strong>viene</strong> hoy.<span class="comp-en">I know he's coming today.</span></td><td>Espero que <strong>venga</strong> hoy.<span class="comp-en">I hope he comes today.</span></td></tr>
+<tr><td>Cuando llegó, comimos. (pasado)<span class="comp-en">When he arrived, we ate. (past — definite)</span></td><td>Cuando <strong>llegues</strong>, llámame. (futuro)<span class="comp-en">When you arrive, call me. (future — not yet happened)</span></td></tr>
+<tr><td>Verbos de percepción/conocimiento en afirmativo</td><td>Verbos de emoción, deseo, duda, voluntad; negación de opinión</td></tr>
+</tbody>
+</table>
+</div>
+
+</div><!-- /comparisons -->
+
+<!-- PRACTICE -->
+<div id="practice" class="section">
+<h1>✏️ Práctica Interactiva</h1>
+<div class="prac-tabs">
+ <span class="prac-tab active" onclick="showPracTab('pt1',this)">Correlación</span>
+ <span class="prac-tab" onclick="showPracTab('pt2',this)">Pronombres</span>
+ <span class="prac-tab" onclick="showPracTab('pt3',this)">Aunque</span>
+ <span class="prac-tab" onclick="showPracTab('pt4',this)">Ortografía</span>
+ <span class="prac-tab" onclick="showPracTab('pt5',this)">Prefijos/Sufijos</span>
+ <span class="prac-tab" onclick="showPracTab('pt6',this)">Estilo Indirecto</span>
+ <span class="prac-tab" onclick="showPracTab('pt7',this)">Acentuación</span>
+ <span class="prac-tab" onclick="showPracTab('pt8',this)">Tilde Diacrítica</span>
+ <span class="prac-tab" onclick="showPracTab('pt9',this)">Subjuntivo</span>
+ <span class="prac-tab" onclick="showPracTab('pt10',this)">Siglas</span>
+ <span class="prac-tab" onclick="showPracTab('pt11',this)">Modismos</span>
+</div>
+
+<!-- PT1: Correlación -->
+<div id="pt1" class="prac-content active">
+<h3>⏱️ Correlación Temporal — Fill in the correct verb form</h3>
+<div id="p1a" class="fill-group">
+<h4>Ejercicio 1: Oraciones condicionales / Conditional sentences</h4>
+<p>1. Si (tener) _____ <input type="text" data-ans="tienes"> tiempo mañana, ¿vienes?</p>
+<p>2. Si (tener) _____ <input type="text" data-ans="tuviera"> más dinero, compraría un coche.</p>
+<p>3. Si (estudiar) _____ <input type="text" data-ans="hubiera estudiado"> más, habrías aprobado.</p>
+<p>4. Quiero que ella (venir) _____ <input type="text" data-ans="venga"> pronto.</p>
+<p>5. Quería que ella (venir) _____ <input type="text" data-ans="viniera"> pronto.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans1a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans1a" class="ans-key">1. tienes · 2. tuviera · 3. hubiera estudiado · 4. venga · 5. viniera<br>
+<em>Pattern: Si+Presente→Futuro/Pres · Si+Imperf.Subj→Cond. · Si+Plusc.Subj→Cond.Perf.</em></div>
+</div>
+<div id="p1b" class="fill-group">
+<h4>Ejercicio 2: Subordinadas de tiempo / Time clauses</h4>
+<p>1. Te llamo cuando (llegar) _____ <input type="text" data-ans="llegues"> al aeropuerto.</p>
+<p>2. Te llamé cuando (llegar) _____ <input type="text" data-ans="llegaste"> al aeropuerto.</p>
+<p>3. Hablaré con él cuando (volver) _____ <input type="text" data-ans="vuelva"> de Madrid.</p>
+<p>4. Hablé con él cuando (volver) _____ <input type="text" data-ans="volvió"> de Madrid.</p>
+<p>5. Avísame cuando (estar) _____ <input type="text" data-ans="estés"> listo/a.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans1b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans1b" class="ans-key">1. llegues (future event→subj.) · 2. llegaste (past event→indic.) · 3. vuelva · 4. volvió · 5. estés<br>
+<em>Key: Cuando + future action → Subjunctive | Cuando + past action → Indicative</em></div>
+</div>
+<div id="p1c" class="fill-group">
+<h4>Ejercicio 3: Correlación compleja / Complex sequence</h4>
+<p>1. Es importante que todos (participar) _____ <input type="text" data-ans="participen">.</p>
+<p>2. Era importante que todos (participar) _____ <input type="text" data-ans="participaran">.</p>
+<p>3. Esperamos que el proyecto (tener) _____ <input type="text" data-ans="tenga"> éxito.</p>
+<p>4. Esperábamos que el proyecto (tener) _____ <input type="text" data-ans="tuviera"> éxito.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans1c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans1c" class="ans-key">1. participen · 2. participaran · 3. tenga · 4. tuviera<br><em>Present/future main verb → Pres. Subj. | Past main verb → Imperf. Subj.</em></div>
+</div>
+</div>
+
+<!-- PT2: Pronombres -->
+<div id="pt2" class="prac-content">
+<h3>🔄 Pronombres — Fill in the correct pronoun</h3>
+<div id="p2a" class="fill-group">
+<h4>Ejercicio 1: Pronombres tónicos tras preposición</h4>
+<p>1. Este regalo es para _____ <input type="text" data-ans="mí"> (yo).</p>
+<p>2. Habla de _____ <input type="text" data-ans="sí"> mismo continuamente.</p>
+<p>3. ¿Puedes venir con _____ <input type="text" data-ans="nosotros">?</p>
+<p>4. ¿Vienes con _____ <input type="text" data-ans="conmigo"> (yo)?</p>
+<p>5. Lo dijiste por _____ <input type="text" data-ans="él">.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans2a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans2a" class="ans-key">1. mí · 2. sí · 3. nosotros · 4. conmigo · 5. él</div>
+</div>
+<div id="p2b" class="fill-group">
+<h4>Ejercicio 2: Pronombres átonos CD/CI — Complete with the correct clitic</h4>
+<p>1. ¿Dónde está el libro? – _____ <input type="text" data-ans="Lo"> dejé en la mesa. (el libro = CD)</p>
+<p>2. ¿Le diste el mensaje a Ana? – Sí, _____ <input type="text" data-ans="se lo"> di. (a Ana + el mensaje)</p>
+<p>3. ¿Me ayudas? – Claro, _____ <input type="text" data-ans="te"> ayudo ahora mismo.</p>
+<p>4. Necesito el informe. – _____ <input type="text" data-ans="Tráeme"> trae, por favor. (imperativo + pronombre)</p>
+<p>5. ¿Llamas a los clientes? – Ya _____ <input type="text" data-ans="los"> llamé esta mañana.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans2b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans2b" class="ans-key">1. Lo · 2. se lo (le+lo→se lo) · 3. te · 4. Tráeme · 5. los<br><em>Remember: le+lo/la/los/las → se lo/la/los/las</em></div>
+</div>
+<div id="p2c" class="fill-group">
+<h4>Ejercicio 3: Posición del pronombre</h4>
+<p>1. (Dar / a mí / la carta) Quiero que _____ <input type="text" data-ans="me la des">.</p>
+<p>2. (Explicar / a nosotros / el tema) El profesor va a _____ <input type="text" data-ans="explicárnoslo">.</p>
+<p>3. ¿Me puedes ayudar? → ¿Puedes _____ <input type="text" data-ans="ayudarme">?</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans2c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans2c" class="ans-key">1. me la des · 2. explicárnoslo · 3. ayudarme<br><em>Pronouns can go before conjugated verb OR attached to infinitive/gerund/imperative</em></div>
+</div>
+</div>
+
+<!-- PT3: Aunque -->
+<div id="pt3" class="prac-content">
+<h3>⚖️ Aunque / Por más que — Indicativo o Subjuntivo</h3>
+<div id="p3a" class="fill-group">
+<h4>Ejercicio 1: Choose indicativo or subjuntivo</h4>
+<p>1. Aunque (llover) _____ <input type="text" data-ans="llueve"> ahora, tengo que salir. (I can see it's raining.)</p>
+<p>2. Aunque (llover) _____ <input type="text" data-ans="llueva"> mañana, iré igualmente. (future / unknown)</p>
+<p>3. Por más que (intentar) _____ <input type="text" data-ans="intente">, no consigo entenderlo.</p>
+<p>4. Aunque me lo (decir) _____ <input type="text" data-ans="dijiste">, lo olvidé. (you already told me)</p>
+<p>5. Aunque (ser) _____ <input type="text" data-ans="sea"> difícil, lo lograré. (not sure if it'll be hard)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans3a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans3a" class="ans-key">1. llueve (know it's raining now) · 2. llueva (future unknown) · 3. intente (por más que → always subj.) · 4. dijiste (past fact) · 5. sea (hypothetical)</div>
+</div>
+<div id="p3b" class="fill-group">
+<h4>Ejercicio 2: Translate using aunque or por más que</h4>
+<p><em>Write your Spanish sentence for each:</em></p>
+<p>"Even though it's cold, she swims every day."</p>
+<textarea class="trans-input" placeholder="Aunque..."></textarea>
+<p>"Even if it's expensive, I'll buy it."</p>
+<textarea class="trans-input" placeholder="Aunque..."></textarea>
+<p>"No matter how hard I work, I can't finish on time."</p>
+<textarea class="trans-input" placeholder="Por más que..."></textarea>
+<div class="btn-row">
+ <button class="btn btn-gray" onclick="toggleAns('ans3b')">👁️ Ver respuestas modelo</button>
+</div>
+<div id="ans3b" class="ans-key">1. Aunque <strong>hace</strong> frío, ella nada todos los días. (fact → indicativo)<br>2. Aunque <strong>sea</strong> caro, lo compraré. (hypothetical → subjuntivo)<br>3. Por más que <strong>trabaje</strong>, no puedo terminar a tiempo. (por más que → subjuntivo)</div>
+</div>
+</div>
+
+<!-- PT4: Ortografía -->
+<div id="pt4" class="prac-content">
+<h3>✏️ Cambios Ortográficos — Spelling Changes</h3>
+<div id="p4a" class="fill-group">
+<h4>Ejercicio 1: Pretérito Indefinido (yo) con cambio ortográfico</h4>
+<p>1. tocar → yo _____ <input type="text" data-ans="toqué"></p>
+<p>2. llegar → yo _____ <input type="text" data-ans="llegué"></p>
+<p>3. empezar → yo _____ <input type="text" data-ans="empecé"></p>
+<p>4. buscar → yo _____ <input type="text" data-ans="busqué"></p>
+<p>5. cruzar → yo _____ <input type="text" data-ans="crucé"></p>
+<p>6. pagar → yo _____ <input type="text" data-ans="pagué"></p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans4a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans4a" class="ans-key">1. toqué (-car→qu) · 2. llegué (-gar→gu) · 3. empecé (-zar→c) · 4. busqué · 5. crucé · 6. pagué</div>
+</div>
+<div id="p4b" class="fill-group">
+<h4>Ejercicio 2: Presente de Indicativo (yo) con cambio ortográfico</h4>
+<p>1. coger → yo _____ <input type="text" data-ans="cojo"> (-ger: g→j ante -o)</p>
+<p>2. conocer → yo _____ <input type="text" data-ans="conozco"> (vocal+-cer: c→zc)</p>
+<p>3. seguir → yo _____ <input type="text" data-ans="sigo"> (-guir: gu→g ante -o)</p>
+<p>4. construir → yo _____ <input type="text" data-ans="construyo"> (-uir: añade -y-)</p>
+<p>5. dirigir → yo _____ <input type="text" data-ans="dirijo"> (-gir: g→j)</p>
+<p>6. parecer → yo _____ <input type="text" data-ans="parezco"> (vocal+-cer: c→zc)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans4b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans4b" class="ans-key">1. cojo · 2. conozco · 3. sigo · 4. construyo · 5. dirijo · 6. parezco</div>
+</div>
+<div id="p4c" class="fill-group">
+<h4>Ejercicio 3: Identifica el tipo de cambio</h4>
+<p>practicar → practiqué: terminación _____ <input type="text" data-ans="-car">, cambio c→ _____ <input type="text" data-ans="qu"></p>
+<p>lanzar → lancé: terminación _____ <input type="text" data-ans="-zar">, cambio z→ _____ <input type="text" data-ans="c"></p>
+<p>nacer → nazco: vocal+_____ <input type="text" data-ans="-cer">, cambio c→ _____ <input type="text" data-ans="zc"></p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans4c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans4c" class="ans-key">-car/qu · -zar/c · -cer/zc</div>
+</div>
+</div>
+
+<!-- PT5: Prefijos/Sufijos -->
+<div id="pt5" class="prac-content">
+<h3>📌 Prefijos y Sufijos — Prefixes and Suffixes</h3>
+<div id="p5a" class="fill-group">
+<h4>Ejercicio 1: Añade el prefijo correcto / Add the correct prefix</h4>
+<p>1. _____ <input type="text" data-ans="in"> + capaz = incapaz (unable)</p>
+<p>2. _____ <input type="text" data-ans="des"> + hacer = deshacer (to undo)</p>
+<p>3. _____ <input type="text" data-ans="anti"> + virus = antivirus (anti-virus)</p>
+<p>4. _____ <input type="text" data-ans="ex"> + presidente = expresidente (former president)</p>
+<p>5. _____ <input type="text" data-ans="re"> + leer = releer (to reread)</p>
+<p>6. _____ <input type="text" data-ans="sub"> + marino = submarino (submarine)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans5a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans5a" class="ans-key">1. in- · 2. des- · 3. anti- · 4. ex- · 5. re- · 6. sub-</div>
+</div>
+<div id="p5b" class="fill-group">
+<h4>Ejercicio 2: Forma la palabra con el sufijo correcto</h4>
+<p>1. rápido + _____ <input type="text" data-ans="mente"> = rápidamente (quickly)</p>
+<p>2. caro + _____ <input type="text" data-ans="ísimo"> = carísimo (very expensive)</p>
+<p>3. casa + _____ <input type="text" data-ans="ita"> = casita (little house)</p>
+<p>4. perro + _____ <input type="text" data-ans="azo"> = perrazo (big dog)</p>
+<p>5. construir + _____ <input type="text" data-ans="ción"> = construcción (construction)</p>
+<p>6. enseñar + _____ <input type="text" data-ans="miento"> = enseñamiento / enseñanza</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans5b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans5b" class="ans-key">1. -mente · 2. -ísimo · 3. -ita · 4. -azo · 5. -ción · 6. -miento</div>
+</div>
+<div id="p5c" class="fill-group">
+<h4>Ejercicio 3: ¿Qué tipo de sufijo es? Aumentativo (A), Diminutivo (D) o Peyorativo (P)?</h4>
+<p>casucha: _____ <input type="text" data-ans="p"></p>
+<p>perrito: _____ <input type="text" data-ans="d"></p>
+<p>hombrón: _____ <input type="text" data-ans="a"></p>
+<p>pueblucho: _____ <input type="text" data-ans="p"></p>
+<p>librito: _____ <input type="text" data-ans="d"></p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans5c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans5c" class="ans-key">casucha=P(peyorativo) · perrito=D(diminutivo) · hombrón=A(aumentativo) · pueblucho=P · librito=D</div>
+</div>
+</div>
+
+<!-- PT6: Estilo Indirecto -->
+<div id="pt6" class="prac-content">
+<h3>💬 Estilo Indirecto — Reported Speech</h3>
+<div id="p6a" class="fill-group">
+<h4>Ejercicio 1: Convierte al estilo indirecto / Convert to reported speech</h4>
+<p>"Tengo mucho trabajo." → Dijo que _____ <input type="text" data-ans="tenía"> mucho trabajo.</p>
+<p>"Iré a la fiesta mañana." → Dijo que _____ <input type="text" data-ans="iría"> a la fiesta _____ <input type="text" data-ans="al día siguiente">.</p>
+<p>"Llegué tarde ayer." → Dijo que _____ <input type="text" data-ans="había llegado"> tarde _____ <input type="text" data-ans="el día anterior">.</p>
+<p>"¡Cierra la puerta!" → Le dijo que _____ <input type="text" data-ans="cerrara"> la puerta.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans6a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans6a" class="ans-key">tenía · iría / al día siguiente · había llegado / el día anterior · cerrara<br><em>Presente→Imperfecto · Futuro→Condicional · Indefinido→Pluscuamperfecto · Imperativo→Imperf.Subj.</em></div>
+</div>
+<div id="p6b" class="fill-group">
+<h4>Ejercicio 2: Cambios de tiempo y lugar / Time and place changes</h4>
+<p>"Estoy aquí." → Dijo que estaba _____ <input type="text" data-ans="allí">.</p>
+<p>"Lo haré hoy." → Dijo que lo haría _____ <input type="text" data-ans="ese día">.</p>
+<p>"Vine aquí ahora." → Dijo que había venido _____ <input type="text" data-ans="allí"> en _____ <input type="text" data-ans="ese momento">.</p>
+<p>"Esta semana trabajamos mucho." → Dijo que _____ <input type="text" data-ans="esa semana"> habían trabajado mucho.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans6b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans6b" class="ans-key">allí · ese día · allí / ese momento · esa semana<br><em>aquí→allí · hoy→ese día · ahora→en ese momento · esta semana→esa semana</em></div>
+</div>
+<div id="p6c" class="fill-group">
+<h4>Ejercicio 3: Convierte del indirecto al directo / Reverse: Indirect → Direct</h4>
+<p>Dijo que tenía sed. → " _____ <input type="text" data-ans="tengo sed"> ."</p>
+<p>Me pidió que le ayudara. → " _____ <input type="text" data-ans="ayúdame"> ."</p>
+<p>Dijo que llegaría al día siguiente. → " _____ <input type="text" data-ans="llegaré mañana"> ."</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans6c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans6c" class="ans-key">"Tengo sed." · "¡Ayúdame!" · "Llegaré mañana."</div>
+</div>
+</div>
+
+<!-- PT7: Acentuación -->
+<div id="pt7" class="prac-content">
+<h3>🔤 Acentuación — Accent Rules</h3>
+<div id="p7a" class="fill-group">
+<h4>Ejercicio 1: Clasifica cada palabra (aguda/llana/esdrújula)</h4>
+<p>1. computadora → _____ <input type="text" data-ans="llana"></p>
+<p>2. televisión → _____ <input type="text" data-ans="aguda"></p>
+<p>3. simpático → _____ <input type="text" data-ans="esdrújula"></p>
+<p>4. café → _____ <input type="text" data-ans="aguda"></p>
+<p>5. árbol → _____ <input type="text" data-ans="llana"></p>
+<p>6. música → _____ <input type="text" data-ans="esdrújula"></p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans7a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans7a" class="ans-key">1.llana · 2.aguda · 3.esdrújula · 4.aguda · 5.llana · 6.esdrújula</div>
+</div>
+<div id="p7b" class="fill-group">
+<h4>Ejercicio 2: ¿Lleva tilde? Escribe sí o no</h4>
+<p>1. examen → _____ <input type="text" data-ans="no"> (llana, termina en n)</p>
+<p>2. cancion → _____ <input type="text" data-ans="sí"> (aguda, termina en n → canción)</p>
+<p>3. facil → _____ <input type="text" data-ans="sí"> (llana, no termina en n/s/vocal → fácil)</p>
+<p>4. estudiante → _____ <input type="text" data-ans="no"> (llana, termina en vocal)</p>
+<p>5. medico → _____ <input type="text" data-ans="sí"> (esdrújula → siempre → médico)</p>
+<p>6. comio → _____ <input type="text" data-ans="sí"> (aguda, termina en vocal → comió)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans7b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans7b" class="ans-key">1.no · 2.sí(canción) · 3.sí(fácil) · 4.no · 5.sí(médico) · 6.sí(comió)</div>
+</div>
+<div id="p7c" class="fill-group">
+<h4>Ejercicio 3: Diptongos e Hiatos — ¿Mismo sílaba (D) o sílabas distintas (H)?</h4>
+<p>1. ai-re → _____ <input type="text" data-ans="d"> (diptongo)</p>
+<p>2. pa-ís → _____ <input type="text" data-ans="h"> (hiato: i acentuada)</p>
+<p>3. Ra-úl → _____ <input type="text" data-ans="h"> (hiato: u acentuada)</p>
+<p>4. deu-da → _____ <input type="text" data-ans="d"> (diptongo)</p>
+<p>5. le-ón → _____ <input type="text" data-ans="h"> (hiato)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans7c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans7c" class="ans-key">1.D · 2.H · 3.H · 4.D · 5.H — When a stressed weak vowel (i/u) appears next to another vowel, it's a hiato and always gets a tilde.</div>
+</div>
+</div>
+
+<!-- PT8: Tilde Diacrítica -->
+<div id="pt8" class="prac-content">
+<h3>🔑 Tilde Diacrítica — Diacritical Accent Marks</h3>
+<div id="p8a" class="fill-group">
+<h4>Ejercicio 1: Elige la forma correcta (con o sin tilde)</h4>
+<p>1. _____ <input type="text" data-ans="él"> llegó antes que nadie. (pronombre personal)</p>
+<p>2. _____ <input type="text" data-ans="el"> libro está sobre _____ <input type="text" data-ans="la"> mesa.</p>
+<p>3. Esto es para _____ <input type="text" data-ans="mí"> , no para _____ <input type="text" data-ans="ti">.</p>
+<p>4. _____ <input type="text" data-ans="tú"> sabes la verdad; _____ <input type="text" data-ans="tu"> profesor también.</p>
+<p>5. _____ <input type="text" data-ans="sé"> que tienes razón. _____ <input type="text" data-ans="se"> lo dije a todos.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans8a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans8a" class="ans-key">1.él · 2.el/la · 3.mí/ti · 4.Tú/tu · 5.Sé/se</div>
+</div>
+<div id="p8b" class="fill-group">
+<h4>Ejercicio 2: Sí/si · Más/mas · Aún/aun · Dé/de</h4>
+<p>1. _____ <input type="text" data-ans="sí">, quiero ir. (yes)</p>
+<p>2. _____ <input type="text" data-ans="si"> estudias, aprobarás. (if)</p>
+<p>3. Quiero _____ <input type="text" data-ans="más"> café. (more)</p>
+<p>4. Vine, _____ <input type="text" data-ans="mas"> llegué tarde. (but)</p>
+<p>5. _____ <input type="text" data-ans="aún"> no ha llegado. (still/yet)</p>
+<p>6. _____ <input type="text" data-ans="aun"> sin dinero, fue feliz. (even)</p>
+<p>7. Espera que te _____ <input type="text" data-ans="dé"> el premio. (give)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans8b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans8b" class="ans-key">1.sí · 2.si · 3.más · 4.mas · 5.aún · 6.aun · 7.dé</div>
+</div>
+<div id="p8c" class="fill-group">
+<h4>Ejercicio 3: Por qué / Porque / Porqué</h4>
+<p>1. ¿_____ <input type="text" data-ans="por qué"> no llamaste? (why? – question)</p>
+<p>2. No llamé _____ <input type="text" data-ans="porque"> no tenía señal. (because)</p>
+<p>3. Quiero entender el _____ <input type="text" data-ans="porqué"> de tu decisión. (the reason)</p>
+<p>4. No entiendo _____ <input type="text" data-ans="por qué"> lo hiciste. (why – indirect question)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans8c')">👁️ Ver respuestas</button>
+</div>
+<div id="ans8c" class="ans-key">1.por qué · 2.porque · 3.porqué · 4.por qué</div>
+</div>
+</div>
+
+<!-- PT9: Subjuntivo -->
+<div id="pt9" class="prac-content">
+<h3>💭 Subjuntivo — Opinión y Deseo</h3>
+<div id="p9a" class="fill-group">
+<h4>Ejercicio 1: Indicativo vs. Subjuntivo con verbos de opinión</h4>
+<p>1. Creo que el español (ser) _____ <input type="text" data-ans="es"> fascinante.</p>
+<p>2. No creo que el examen (ser) _____ <input type="text" data-ans="sea"> difícil.</p>
+<p>3. Pienso que ella (tener) _____ <input type="text" data-ans="tiene"> razón.</p>
+<p>4. No pienso que eso (ser) _____ <input type="text" data-ans="sea"> verdad.</p>
+<p>5. Opino que el profesor (explicar) _____ <input type="text" data-ans="explica"> muy bien.</p>
+<p>6. No opino que ellos (saber) _____ <input type="text" data-ans="sepan"> la respuesta.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans9a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans9a" class="ans-key">1.es(indic) · 2.sea(subj) · 3.tiene(indic) · 4.sea(subj) · 5.explica(indic) · 6.sepan(subj)<br><em>Affirmative opinion → Indicative | Negative opinion → Subjunctive</em></div>
+</div>
+<div id="p9b" class="fill-group">
+<h4>Ejercicio 2: Expresiones que siempre usan subjuntivo</h4>
+<p>1. Es importante que tú (estudiar) _____ <input type="text" data-ans="estudies"> todos los días.</p>
+<p>2. Espero que (hacer) _____ <input type="text" data-ans="haga"> buen tiempo mañana.</p>
+<p>3. Me alegra que (poder) _____ <input type="text" data-ans="puedas"> venir.</p>
+<p>4. Ojalá que (aprobar) _____ <input type="text" data-ans="aprueben"> todos.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans9b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans9b" class="ans-key">1.estudies · 2.haga · 3.puedas · 4.aprueben<br><em>Impersonal expressions (es importante que), emotion verbs, and ojalá always trigger subjunctive</em></div>
+</div>
+</div>
+
+<!-- PT10: Siglas -->
+<div id="pt10" class="prac-content">
+<h3>📋 Siglas, Acrónimos y Abreviaturas</h3>
+<div id="p10a" class="fill-group">
+<h4>Ejercicio 1: ¿Qué significan? / What do they stand for?</h4>
+<p>ONU = _____ <input type="text" data-ans="organización de las naciones unidas"></p>
+<p>OMS = _____ <input type="text" data-ans="organización mundial de la salud"></p>
+<p>SIDA = _____ <input type="text" data-ans="síndrome de inmunodeficiencia adquirida"></p>
+<p>PIB = _____ <input type="text" data-ans="producto interno bruto"></p>
+<p>ADN = _____ <input type="text" data-ans="ácido desoxirribonucleico"></p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans10a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans10a" class="ans-key">ONU=Organización de las Naciones Unidas · OMS=Organización Mundial de la Salud · SIDA=Síndrome de Inmunodeficiencia Adquirida · PIB=Producto Interno Bruto · ADN=Ácido Desoxirribonucleico</div>
+</div>
+<div id="p10b" class="fill-group">
+<h4>Ejercicio 2: ¿Sigla (S), Acrónimo (A) o Abreviatura (Ab)?</h4>
+<p>ONU → _____ <input type="text" data-ans="s"> (se deletrea: O-N-U)</p>
+<p>SIDA → _____ <input type="text" data-ans="a"> (se pronuncia como palabra: SIDA)</p>
+<p>Sr. → _____ <input type="text" data-ans="ab"> (se lee la palabra: Señor)</p>
+<p>NASA → _____ <input type="text" data-ans="a"> (se pronuncia: NASA)</p>
+<p>pág. → _____ <input type="text" data-ans="ab"> (página)</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans10b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans10b" class="ans-key">ONU=S · SIDA=A · Sr.=Ab · NASA=A · pág.=Ab</div>
+</div>
+</div>
+
+<!-- PT11: Modismos -->
+<div id="pt11" class="prac-content">
+<h3>💬 Modismos — Idiomatic Expressions</h3>
+<div id="p11a" class="fill-group">
+<h4>Ejercicio 1: Match the idiom to its meaning (write the correct idiom)</h4>
+<p>To make a mistake: _____ <input type="text" data-ans="meter la pata"></p>
+<p>To lend a hand / help: _____ <input type="text" data-ans="echar una mano"></p>
+<p>To buckle down / get one's act together: _____ <input type="text" data-ans="ponerse las pilas"></p>
+<p>To go crazy / lose one's mind: _____ <input type="text" data-ans="írsele la olla"></p>
+<p>To hit the nail on the head: _____ <input type="text" data-ans="dar en el blanco"></p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans11a')">👁️ Ver respuestas</button>
+</div>
+<div id="ans11a" class="ans-key">meter la pata · echar una mano · ponerse las pilas · írsele la olla · dar en el blanco</div>
+</div>
+<div id="p11b" class="fill-group">
+<h4>Ejercicio 2: Completa con el modismo correcto</h4>
+<p>1. El examen es mañana y no has estudiado nada. ¡Tienes que <input type="text" data-ans="ponerte las pilas">!</p>
+<p>2. ¿Puedes <input type="text" data-ans="echarme una mano"> con estas cajas? No puedo sola.</p>
+<p>3. Dije algo muy inapropiado en la reunión. Creo que <input type="text" data-ans="metí la pata">.</p>
+<p>4. Esta situación no tiene sentido. No tiene <input type="text" data-ans="ni pies ni cabeza">.</p>
+<p>5. Luis quiere mudarse a Siberia. <input type="text" data-ans="se le ha ido la olla">.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('ans11b')">👁️ Ver respuestas</button>
+</div>
+<div id="ans11b" class="ans-key">1.ponerte las pilas · 2.echarme una mano · 3.metí la pata · 4.ni pies ni cabeza · 5.se le ha ido la olla</div>
+</div>
+</div>
+
+</div><!-- /practice -->
+
+<!-- CONJUGATIONS - proper table format -->
+<div id="conjugations" class="section">
+<h1>🔤 Tablas de Conjugación</h1>
+<p style="color:#aaa;font-size:13px;margin-bottom:16px">Click a verb to see its full conjugation table across all key tenses. / Haz clic en un verbo para ver su tabla completa.</p>
+<div class="conj-tabs">
+ <span class="conj-tab active" onclick="showConjTab('cj_poder',this)">PODER</span>
+ <span class="conj-tab" onclick="showConjTab('cj_querer',this)">QUERER</span>
+ <span class="conj-tab" onclick="showConjTab('cj_tener',this)">TENER</span>
+ <span class="conj-tab" onclick="showConjTab('cj_venir',this)">VENIR</span>
+ <span class="conj-tab" onclick="showConjTab('cj_ser',this)">SER</span>
+ <span class="conj-tab" onclick="showConjTab('cj_ir',this)">IR</span>
+ <span class="conj-tab" onclick="showConjTab('cj_hacer',this)">HACER</span>
+ <span class="conj-tab" onclick="showConjTab('cj_poner',this)">PONER</span>
+ <span class="conj-tab" onclick="showConjTab('cj_decir',this)">DECIR</span>
+ <span class="conj-tab" onclick="showConjTab('cj_salir',this)">SALIR</span>
+</div>
+
+<!-- PODER -->
+<div id="cj_poder" class="conj-content active">
+<div class="conj-title">PODER — to be able to / can &nbsp;|&nbsp; <em>Cambio o→ue; irregular en Indef. y Fut.</em></div>
+<div class="conj-note">Irregular: o→ue in present (puedo, puedes…) · Stem changes in Indefinido: pud- · Future stem: podr-</div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>puedo</td><td>pude</td><td>podía</td><td>podré</td><td>podría</td><td>pueda</td><td>pudiera</td></tr>
+<tr><td class="pron-tu">tú</td><td>puedes</td><td>pudiste</td><td>podías</td><td>podrás</td><td>podrías</td><td>puedas</td><td>pudieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>puede</td><td>pudo</td><td>podía</td><td>podrá</td><td>podría</td><td>pueda</td><td>pudiera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>podemos</td><td>pudimos</td><td>podíamos</td><td>podremos</td><td>podríamos</td><td>podamos</td><td>pudiéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>podéis</td><td>pudisteis</td><td>podíais</td><td>podréis</td><td>podríais</td><td>podáis</td><td>pudierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>pueden</td><td>pudieron</td><td>podían</td><td>podrán</td><td>podrían</td><td>puedan</td><td>pudieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>pudiendo</strong> · Participio: <strong>podido</strong> · Imperativo (tú): <strong>puede</strong></div>
+</div>
+
+<!-- QUERER -->
+<div id="cj_querer" class="conj-content">
+<div class="conj-title">QUERER — to want / to love &nbsp;|&nbsp; <em>Cambio e→ie; irregular en Indef. y Fut.</em></div>
+<div class="conj-note">Irregular: e→ie in present (quiero, quieres…) · Stem in Indefinido: quis- · Future stem: querr-</div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>quiero</td><td>quise</td><td>quería</td><td>querré</td><td>querría</td><td>quiera</td><td>quisiera</td></tr>
+<tr><td class="pron-tu">tú</td><td>quieres</td><td>quisiste</td><td>querías</td><td>querrás</td><td>querrías</td><td>quieras</td><td>quisieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>quiere</td><td>quiso</td><td>quería</td><td>querrá</td><td>querría</td><td>quiera</td><td>quisiera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>queremos</td><td>quisimos</td><td>queríamos</td><td>querremos</td><td>querríamos</td><td>queramos</td><td>quisiéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>queréis</td><td>quisisteis</td><td>queríais</td><td>querréis</td><td>querríais</td><td>queráis</td><td>quisierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>quieren</td><td>quisieron</td><td>querían</td><td>querrán</td><td>querrían</td><td>quieran</td><td>quisieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>queriendo</strong> · Participio: <strong>querido</strong></div>
+</div>
+
+<!-- TENER -->
+<div id="cj_tener" class="conj-content">
+<div class="conj-title">TENER — to have &nbsp;|&nbsp; <em>Muy irregular: go-verb en presente; stem tuv- en Indef.; tendr- en Fut.</em></div>
+<div class="conj-note">yo tenGO (irregular 1st pers.) · e→ie in other present forms · Indefinido stem: tuv- · Future: tendr-</div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>tengo</td><td>tuve</td><td>tenía</td><td>tendré</td><td>tendría</td><td>tenga</td><td>tuviera</td></tr>
+<tr><td class="pron-tu">tú</td><td>tienes</td><td>tuviste</td><td>tenías</td><td>tendrás</td><td>tendrías</td><td>tengas</td><td>tuvieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>tiene</td><td>tuvo</td><td>tenía</td><td>tendrá</td><td>tendría</td><td>tenga</td><td>tuviera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>tenemos</td><td>tuvimos</td><td>teníamos</td><td>tendremos</td><td>tendríamos</td><td>tengamos</td><td>tuviéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>tenéis</td><td>tuvisteis</td><td>teníais</td><td>tendréis</td><td>tendríais</td><td>tengáis</td><td>tuvierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>tienen</td><td>tuvieron</td><td>tenían</td><td>tendrán</td><td>tendrían</td><td>tengan</td><td>tuvieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>teniendo</strong> · Participio: <strong>tenido</strong> · Imperativo (tú): <strong>ten</strong> (irregular!)</div>
+</div>
+
+<!-- VENIR -->
+<div id="cj_venir" class="conj-content">
+<div class="conj-title">VENIR — to come &nbsp;|&nbsp; <em>go-verb; e→ie/i; stem vin- en Indef.; vendr- en Fut.</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>vengo</td><td>vine</td><td>venía</td><td>vendré</td><td>vendría</td><td>venga</td><td>viniera</td></tr>
+<tr><td class="pron-tu">tú</td><td>vienes</td><td>viniste</td><td>venías</td><td>vendrás</td><td>vendrías</td><td>vengas</td><td>vinieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>viene</td><td>vino</td><td>venía</td><td>vendrá</td><td>vendría</td><td>venga</td><td>viniera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>venimos</td><td>vinimos</td><td>veníamos</td><td>vendremos</td><td>vendríamos</td><td>vengamos</td><td>viniéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>venís</td><td>vinisteis</td><td>veníais</td><td>vendréis</td><td>vendríais</td><td>vengáis</td><td>vinierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>vienen</td><td>vinieron</td><td>venían</td><td>vendrán</td><td>vendrían</td><td>vengan</td><td>vinieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>viniendo</strong> · Participio: <strong>venido</strong> · Imperativo (tú): <strong>ven</strong></div>
+</div>
+
+<!-- SER -->
+<div id="cj_ser" class="conj-content">
+<div class="conj-title">SER — to be (permanent/identity) &nbsp;|&nbsp; <em>Completamente irregular. Uses same Indefinido as IR.</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>soy</td><td>fui</td><td>era</td><td>seré</td><td>sería</td><td>sea</td><td>fuera</td></tr>
+<tr><td class="pron-tu">tú</td><td>eres</td><td>fuiste</td><td>eras</td><td>serás</td><td>serías</td><td>seas</td><td>fueras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>es</td><td>fue</td><td>era</td><td>será</td><td>sería</td><td>sea</td><td>fuera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>somos</td><td>fuimos</td><td>éramos</td><td>seremos</td><td>seríamos</td><td>seamos</td><td>fuéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>sois</td><td>fuisteis</td><td>erais</td><td>seréis</td><td>seríais</td><td>seáis</td><td>fuerais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>son</td><td>fueron</td><td>eran</td><td>serán</td><td>serían</td><td>sean</td><td>fueran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>siendo</strong> · Participio: <strong>sido</strong> · Imperativo (tú): <strong>sé</strong> ⚠️ Note: Indefinido of SER = Indefinido of IR (both: fui, fuiste, fue…)</div>
+</div>
+
+<!-- IR -->
+<div id="cj_ir" class="conj-content">
+<div class="conj-title">IR — to go &nbsp;|&nbsp; <em>Completamente irregular. Same Indefinido as SER. voy/vas/va… en presente.</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>voy</td><td>fui</td><td>iba</td><td>iré</td><td>iría</td><td>vaya</td><td>fuera</td></tr>
+<tr><td class="pron-tu">tú</td><td>vas</td><td>fuiste</td><td>ibas</td><td>irás</td><td>irías</td><td>vayas</td><td>fueras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>va</td><td>fue</td><td>iba</td><td>irá</td><td>iría</td><td>vaya</td><td>fuera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>vamos</td><td>fuimos</td><td>íbamos</td><td>iremos</td><td>iríamos</td><td>vayamos</td><td>fuéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>vais</td><td>fuisteis</td><td>ibais</td><td>iréis</td><td>iríais</td><td>vayáis</td><td>fuerais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>van</td><td>fueron</td><td>iban</td><td>irán</td><td>irían</td><td>vayan</td><td>fueran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>yendo</strong> · Participio: <strong>ido</strong> · Imperativo (tú): <strong>ve</strong></div>
+</div>
+
+<!-- HACER -->
+<div id="cj_hacer" class="conj-content">
+<div class="conj-title">HACER — to do / to make &nbsp;|&nbsp; <em>go-verb yo; hic-/hiz- en Indef.; har- en Fut.; hecho (participio irregular)</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>hago</td><td>hice</td><td>hacía</td><td>haré</td><td>haría</td><td>haga</td><td>hiciera</td></tr>
+<tr><td class="pron-tu">tú</td><td>haces</td><td>hiciste</td><td>hacías</td><td>harás</td><td>harías</td><td>hagas</td><td>hicieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>hace</td><td>hizo</td><td>hacía</td><td>hará</td><td>haría</td><td>haga</td><td>hiciera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>hacemos</td><td>hicimos</td><td>hacíamos</td><td>haremos</td><td>haríamos</td><td>hagamos</td><td>hiciéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>hacéis</td><td>hicisteis</td><td>hacíais</td><td>haréis</td><td>haríais</td><td>hagáis</td><td>hicierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>hacen</td><td>hicieron</td><td>hacían</td><td>harán</td><td>harían</td><td>hagan</td><td>hicieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>haciendo</strong> · Participio: <strong>hecho</strong> (irregular!) · Imperativo (tú): <strong>haz</strong> (irregular!)</div>
+</div>
+
+<!-- PONER -->
+<div id="cj_poner" class="conj-content">
+<div class="conj-title">PONER — to put / to place &nbsp;|&nbsp; <em>go-verb yo; pus- en Indef.; pondr- en Fut.; puesto (part. irreg.)</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>pongo</td><td>puse</td><td>ponía</td><td>pondré</td><td>pondría</td><td>ponga</td><td>pusiera</td></tr>
+<tr><td class="pron-tu">tú</td><td>pones</td><td>pusiste</td><td>ponías</td><td>pondrás</td><td>pondrías</td><td>pongas</td><td>pusieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>pone</td><td>puso</td><td>ponía</td><td>pondrá</td><td>pondría</td><td>ponga</td><td>pusiera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>ponemos</td><td>pusimos</td><td>poníamos</td><td>pondremos</td><td>pondríamos</td><td>pongamos</td><td>pusiéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>ponéis</td><td>pusisteis</td><td>poníais</td><td>pondréis</td><td>pondríais</td><td>pongáis</td><td>pusierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>ponen</td><td>pusieron</td><td>ponían</td><td>pondrán</td><td>pondrían</td><td>pongan</td><td>pusieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>poniendo</strong> · Participio: <strong>puesto</strong> (irregular!) · Imperativo (tú): <strong>pon</strong></div>
+</div>
+
+<!-- DECIR -->
+<div id="cj_decir" class="conj-content">
+<div class="conj-title">DECIR — to say / to tell &nbsp;|&nbsp; <em>go-verb yo; e→i cambio; dij- en Indef.; dir- en Fut.; dicho (part. irreg.)</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>digo</td><td>dije</td><td>decía</td><td>diré</td><td>diría</td><td>diga</td><td>dijera</td></tr>
+<tr><td class="pron-tu">tú</td><td>dices</td><td>dijiste</td><td>decías</td><td>dirás</td><td>dirías</td><td>digas</td><td>dijeras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>dice</td><td>dijo</td><td>decía</td><td>dirá</td><td>diría</td><td>diga</td><td>dijera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>decimos</td><td>dijimos</td><td>decíamos</td><td>diremos</td><td>diríamos</td><td>digamos</td><td>dijéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>decís</td><td>dijisteis</td><td>decíais</td><td>diréis</td><td>diríais</td><td>digáis</td><td>dijerais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>dicen</td><td>dijeron</td><td>decían</td><td>dirán</td><td>dirían</td><td>digan</td><td>dijeran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>diciendo</strong> (irregular!) · Participio: <strong>dicho</strong> (irregular!) · Imperativo (tú): <strong>di</strong></div>
+</div>
+
+<!-- SALIR -->
+<div id="cj_salir" class="conj-content">
+<div class="conj-title">SALIR — to go out / to leave &nbsp;|&nbsp; <em>go-verb yo; saldr- en Futuro/Condicional</em></div>
+<div class="conj-table-wrap">
+<table class="conj-table">
+<thead><tr><th>Pronombre</th><th>Presente</th><th>Pret. Indefinido</th><th>Imperfecto</th><th>Futuro</th><th>Condicional</th><th>Subj. Pres.</th><th>Subj. Imperf.</th></tr></thead>
+<tbody>
+<tr><td class="pron-yo">yo</td><td>salgo</td><td>salí</td><td>salía</td><td>saldré</td><td>saldría</td><td>salga</td><td>saliera</td></tr>
+<tr><td class="pron-tu">tú</td><td>sales</td><td>saliste</td><td>salías</td><td>saldrás</td><td>saldrías</td><td>salgas</td><td>salieras</td></tr>
+<tr><td class="pron-el">él/ella/Ud.</td><td>sale</td><td>salió</td><td>salía</td><td>saldrá</td><td>saldría</td><td>salga</td><td>saliera</td></tr>
+<tr><td class="pron-nos">nosotros</td><td>salimos</td><td>salimos</td><td>salíamos</td><td>saldremos</td><td>saldríamos</td><td>salgamos</td><td>saliéramos</td></tr>
+<tr><td class="pron-vos">vosotros</td><td>salís</td><td>salisteis</td><td>salíais</td><td>saldréis</td><td>saldríais</td><td>salgáis</td><td>salierais</td></tr>
+<tr><td class="pron-ell">ellos/Uds.</td><td>salen</td><td>salieron</td><td>salían</td><td>saldrán</td><td>saldrían</td><td>salgan</td><td>salieran</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conj-note">Gerundio: <strong>saliendo</strong> · Participio: <strong>salido</strong> · Imperativo (tú): <strong>sal</strong></div>
+</div>
+
+</div><!-- /conjugations -->
+
+<!-- IDIOMS - grid format like Expresiones section -->
+<div id="idioms" class="section">
+<h1>💬 Modismos – Zunsún</h1>
+<p style="color:#aaa;font-size:13px;margin-bottom:14px">Expresiones idiomáticas del español · Each card shows: expression · English meaning · definition · example dialogue</p>
+<div class="mod-tabs">
+ <span class="mod-tab active" onclick="showModTab('md_all',this)">🗂️ Todos</span>
+ <span class="mod-tab" onclick="showModTab('md_errors',this)">❌✅ Errores y Aciertos</span>
+ <span class="mod-tab" onclick="showModTab('md_people',this)">👤 Personas</span>
+ <span class="mod-tab" onclick="showModTab('md_actions',this)">⚡ Acciones/Velocidad</span>
+ <span class="mod-tab" onclick="showModTab('md_mental',this)">🧠 Mental/Emocional</span>
+ <span class="mod-tab" onclick="showModTab('md_size',this)">📏 Tamaño/Exceso</span>
+</div>
+
+<div id="md_all" class="mod-content active">
+<div class="mod-grid">
+<div class="mod-card"><span class="mod-expr">No tener ni pies ni cabeza</span><span class="mod-en">🇺🇸 To make no sense / to be all over the place</span><span class="mod-es-def">No tener sentido; ser incomprensible</span><span class="mod-ex">—Buf, no comprendo nada de esto. —No tiene ni pies ni cabeza.</span></div>
+<div class="mod-card"><span class="mod-expr">Hacer algo al pie de la letra</span><span class="mod-en">🇺🇸 To follow to the letter / to do exactly as told</span><span class="mod-es-def">Seguir las instrucciones exactamente</span><span class="mod-ex">Para montar este mueble tengo que seguir las instrucciones al pie de la letra.</span></div>
+<div class="mod-card"><span class="mod-expr">Meter la pata</span><span class="mod-en">🇺🇸 To put one's foot in it / to make a blunder</span><span class="mod-es-def">Cometer un error; decir algo inapropiado</span><span class="mod-ex">—¿Qué pasó? —He metido la pata con lo que dije en la reunión.</span></div>
+<div class="mod-card"><span class="mod-expr">Dar en el blanco</span><span class="mod-en">🇺🇸 To hit the nail on the head / to get it right</span><span class="mod-es-def">Acertar; tener la respuesta correcta</span><span class="mod-ex">—Sí, esa es la respuesta exacta. ¡Has dado en el blanco!</span></div>
+<div class="mod-card"><span class="mod-expr">Dar la vuelta a la tortilla</span><span class="mod-en">🇺🇸 To turn the tables / to reverse the situation</span><span class="mod-es-def">Cambiar totalmente la situación a tu favor</span><span class="mod-ex">—La situación es muy difícil. —Sí, pero podemos darle la vuelta a la tortilla.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser la oveja negra</span><span class="mod-en">🇺🇸 To be the black sheep (of the family)</span><span class="mod-es-def">Ser la persona que no encaja en el grupo</span><span class="mod-ex">Soy la oveja negra de mi familia. Todos son doctores y yo soy músico.</span></div>
+<div class="mod-card"><span class="mod-expr">¿Me lo dices o me lo cuentas?</span><span class="mod-en">🇺🇸 Tell me something I don't know! (irony)</span><span class="mod-es-def">Expresión irónica: ya sabes algo de sobra</span><span class="mod-ex">—¡El agua moja! —¿Me lo dices o me lo cuentas?</span></div>
+<div class="mod-card"><span class="mod-expr">Tener salero</span><span class="mod-en">🇺🇸 To be charming / to have a flair for humor</span><span class="mod-es-def">Tener gracia, ser gracioso/a y encantador/a</span><span class="mod-ex">Me encanta ese presentador. Tiene un salero increíble.</span></div>
+<div class="mod-card"><span class="mod-expr">Encontrar tu media naranja</span><span class="mod-en">🇺🇸 To find your soulmate / perfect partner</span><span class="mod-es-def">Encontrar a la pareja perfecta</span><span class="mod-ex">—¡Me caso en junio! He encontrado a mi media naranja.</span></div>
+<div class="mod-card"><span class="mod-expr">Hacer una montaña de un grano de arena</span><span class="mod-en">🇺🇸 To make a mountain out of a molehill</span><span class="mod-es-def">Exagerar o complicar algo simple</span><span class="mod-ex">Tranquila, estás haciendo una montaña de un grano de arena. No es tan grave.</span></div>
+<div class="mod-card"><span class="mod-expr">En un santiamén / en cero coma / en un abrir y cerrar de ojos</span><span class="mod-en">🇺🇸 In a flash / in no time at all</span><span class="mod-es-def">Hacer algo muy rápidamente</span><span class="mod-ex">—El artículo es para hoy. —No te preocupes, lo termino en un santiamén.</span></div>
+<div class="mod-card"><span class="mod-expr">Ver todo de color de rosa</span><span class="mod-en">🇺🇸 To see the world through rose-tinted glasses</span><span class="mod-es-def">Ser excesivamente optimista; ver solo lo positivo</span><span class="mod-ex">Se nota que estás enamorada. Ves todo de color de rosa últimamente.</span></div>
+<div class="mod-card"><span class="mod-expr">Me flipa / Me vuelve loco/a</span><span class="mod-en">🇺🇸 I'm obsessed with it / I absolutely love it (informal)</span><span class="mod-es-def">Gustar muchísimo algo, estar encantado/a</span><span class="mod-ex">Me flipa esa serie. La veo todos los días sin parar.</span></div>
+<div class="mod-card"><span class="mod-expr">Echar una mano</span><span class="mod-en">🇺🇸 To lend a hand / to help out</span><span class="mod-es-def">Ayudar a alguien con algo</span><span class="mod-ex">—¿Puedes echarme una mano? No puedo subir estas cajas sola.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser un bicho raro</span><span class="mod-en">🇺🇸 To be an odd one out / a weirdo</span><span class="mod-es-def">Ser la persona rara del grupo</span><span class="mod-ex">Soy el único de mi familia que no ve fútbol. Me dicen que soy un bicho raro.</span></div>
+<div class="mod-card"><span class="mod-expr">Cantarle a alguien las cuarenta</span><span class="mod-en">🇺🇸 To give someone a piece of your mind / to tell them off</span><span class="mod-es-def">Reñir a alguien; decirle la verdad directamente</span><span class="mod-ex">Estoy harta de él. Cuando le vea, le voy a cantar las cuarenta.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser un trozo de pan / Ser más bueno que el pan</span><span class="mod-en">🇺🇸 To be a sweetheart / a really good person</span><span class="mod-es-def">Ser muy buena persona, amable y generosa</span><span class="mod-ex">—Es tan buena persona. —Sí, es un trozo de pan.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser un gallina</span><span class="mod-en">🇺🇸 To be a chicken / a coward</span><span class="mod-es-def">Ser una persona muy miedosa o cobarde</span><span class="mod-ex">—¿Vamos al cuarto oscuro? —¡No! —¡Ja, eres un gallina!</span></div>
+<div class="mod-card"><span class="mod-expr">Dejar plantado/a</span><span class="mod-en">🇺🇸 To stand someone up / to leave someone waiting</span><span class="mod-es-def">No aparecer a una cita o acuerdo</span><span class="mod-ex">Llevo dos horas esperando. Me ha dejado plantada otra vez.</span></div>
+<div class="mod-card"><span class="mod-expr">Estar hasta en la sopa</span><span class="mod-en">🇺🇸 To be everywhere / to be inescapable</span><span class="mod-es-def">Encontrar a alguien en todas partes</span><span class="mod-ex">¡Ese cantante está hasta en la sopa! Lo veo en todos los anuncios.</span></div>
+<div class="mod-card"><span class="mod-expr">Cruzársele los cables</span><span class="mod-en">🇺🇸 To flip out / to lose control completely</span><span class="mod-es-def">Perder el control de sí mismo por completo</span><span class="mod-ex">A Pedro se le cruzaron los cables y empezó a gritar a todos.</span></div>
+<div class="mod-card"><span class="mod-expr">Írsele la olla</span><span class="mod-en">🇺🇸 To go off the deep end / to lose one's mind</span><span class="mod-es-def">Volverse loco/a o actuar de forma irracional</span><span class="mod-ex">—Luis quiere vivir en la Antártida. —Se le ha ido la olla.</span></div>
+<div class="mod-card"><span class="mod-expr">Ponerse las pilas</span><span class="mod-en">🇺🇸 To get one's act together / to buckle down</span><span class="mod-es-def">Ponerse a trabajar con energía y esfuerzo</span><span class="mod-ex">El examen es mañana. Tienes que ponerte las pilas ahora mismo.</span></div>
+<div class="mod-card"><span class="mod-expr">Pasarse tres pueblos</span><span class="mod-en">🇺🇸 To go too far / to cross the line</span><span class="mod-es-def">Excederse; hacer o decir algo inapropiado</span><span class="mod-ex">Lo que dijiste fue cruel. Te pasaste tres pueblos.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser más largo que un día sin pan</span><span class="mod-en">🇺🇸 To be incredibly long / never-ending</span><span class="mod-es-def">Algo muy largo, tedioso y pesado</span><span class="mod-ex">No quiero ver esa película. Me dicen que es más larga que un día sin pan.</span></div>
+<div class="mod-card"><span class="mod-expr">Comerse el coco</span><span class="mod-en">🇺🇸 To overthink / to rack one's brain</span><span class="mod-es-def">Pensar obsesivamente en algo; preocuparse en exceso</span><span class="mod-ex">Para de comerte el coco. No es para tanto, relájate.</span></div>
+<div class="mod-card"><span class="mod-expr">Estar en el quinto pino</span><span class="mod-en">🇺🇸 To be in the middle of nowhere / miles away</span><span class="mod-es-def">Estar muy lejos de todo</span><span class="mod-ex">—¿Está cerca ese restaurante? —No, está en el quinto pino.</span></div>
+<div class="mod-card"><span class="mod-expr">¡Anda ya!</span><span class="mod-en">🇺🇸 No way! / Get out of here! / Yeah right! (disbelief)</span><span class="mod-es-def">Expresión de incredulidad o sorpresa</span><span class="mod-ex">—He ganado la lotería. —¡Anda ya! ¿En serio?</span></div>
+<div class="mod-card"><span class="mod-expr">Estar como sardinas en lata</span><span class="mod-en">🇺🇸 To be packed in like sardines / very cramped</span><span class="mod-es-def">No tener espacio; estar muy apretados</span><span class="mod-ex">El metro estaba lleno. Íbamos como sardinas en lata.</span></div>
+<div class="mod-card"><span class="mod-expr">Ir pitando / Ir volando</span><span class="mod-en">🇺🇸 To rush off / to dash / to go at full speed</span><span class="mod-es-def">Ir muy rápido; salir corriendo a algún lugar</span><span class="mod-ex">Llego tarde al aeropuerto. Me voy pitando. ¡Hasta luego!</span></div>
+<div class="mod-card"><span class="mod-expr">Ser una chorrada</span><span class="mod-en">🇺🇸 To be a piece of cake / total nonsense / trivial</span><span class="mod-es-def">Algo muy fácil o una tontería sin importancia</span><span class="mod-ex">—El examen fue difícil. —¿Difícil? ¡Era una chorrada!</span></div>
+<div class="mod-card"><span class="mod-expr">Ser más pesado/a que una vaca en brazos</span><span class="mod-en">🇺🇸 To be a total pain / incredibly annoying</span><span class="mod-es-def">Persona que molesta repetidamente con algo</span><span class="mod-ex">Menos mal que se fue María. Es más pesada que una vaca en brazos.</span></div>
+<div class="mod-card"><span class="mod-expr">Hasta decir basta</span><span class="mod-en">🇺🇸 To the max / until you can't take anymore</span><span class="mod-es-def">Hasta el límite final; en exceso total</span><span class="mod-ex">Comimos y bebimos hasta decir basta en la fiesta de anoche.</span></div>
+<div class="mod-card"><span class="mod-expr">Estar al loro</span><span class="mod-en">🇺🇸 To be on the lookout / to stay alert / to keep watch</span><span class="mod-es-def">Estar atento/a; estar al tanto de lo que pasa</span><span class="mod-ex">—Voy a aparcar aquí un momento. —Yo me quedo al loro por si viene alguien.</span></div>
+<div class="mod-card"><span class="mod-expr">Dar la lata</span><span class="mod-en">🇺🇸 To be a nuisance / to bother / to pester</span><span class="mod-es-def">Molestar o causar fastidio a alguien</span><span class="mod-ex">El bebé ha llorado toda la noche. —Normal, los bebés dan mucha la lata.</span></div>
+</div>
+</div>
+
+<div id="md_errors" class="mod-content">
+<div class="mod-grid">
+<div class="mod-card"><span class="mod-expr">Meter la pata</span><span class="mod-en">🇺🇸 To put one's foot in it / to make a blunder</span><span class="mod-es-def">Cometer un error social o decir algo inapropiado</span><span class="mod-ex">—Llamé a su ex por su nombre delante de ella. —¡La metiste! Metiste la pata.</span></div>
+<div class="mod-card"><span class="mod-expr">Dar en el blanco</span><span class="mod-en">🇺🇸 To hit the nail on the head / to get it exactly right</span><span class="mod-es-def">Acertar exactamente; tener la respuesta correcta</span><span class="mod-ex">—¿Es la respuesta 42? —¡Exacto! Has dado en el blanco.</span></div>
+<div class="mod-card"><span class="mod-expr">No tener ni pies ni cabeza</span><span class="mod-en">🇺🇸 To make no sense whatsoever / to be incoherent</span><span class="mod-es-def">No tener lógica ni coherencia</span><span class="mod-ex">Tu explicación no tiene ni pies ni cabeza. Empieza de nuevo.</span></div>
+<div class="mod-card"><span class="mod-expr">Hacer algo al pie de la letra</span><span class="mod-en">🇺🇸 To follow instructions to the letter</span><span class="mod-es-def">Ejecutar algo exactamente como se indica, sin improvisar</span><span class="mod-ex">Si sigues la receta al pie de la letra, te quedará perfecto.</span></div>
+<div class="mod-card"><span class="mod-expr">¿Me lo dices o me lo cuentas?</span><span class="mod-en">🇺🇸 Are you serious? / Tell me something I don't know!</span><span class="mod-es-def">Ironía: ya sabes algo de sobra y te lo están diciendo</span><span class="mod-ex">—Mañana es lunes. —¿Me lo dices o me lo cuentas?</span></div>
+<div class="mod-card"><span class="mod-expr">Dar la vuelta a la tortilla</span><span class="mod-en">🇺🇸 To turn the tables / flip the script</span><span class="mod-es-def">Cambiar completamente una situación desfavorable</span><span class="mod-ex">Íbamos perdiendo 3-0, pero le dimos la vuelta a la tortilla y ganamos 4-3.</span></div>
+</div>
+</div>
+
+<div id="md_people" class="mod-content">
+<div class="mod-grid">
+<div class="mod-card"><span class="mod-expr">Ser la oveja negra</span><span class="mod-en">🇺🇸 The black sheep of the family / group</span><span class="mod-es-def">La persona que no se adapta o es diferente del grupo</span><span class="mod-ex">Es la oveja negra de la familia: todos estudian ingeniería y ella quiere ser pintora.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser un bicho raro</span><span class="mod-en">🇺🇸 A weirdo / odd person / eccentric</span><span class="mod-es-def">La persona más extraña o peculiar del grupo</span><span class="mod-ex">Soy el único que no tiene smartphone. Todo el mundo me dice que soy un bicho raro.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser un trozo de pan</span><span class="mod-en">🇺🇸 A sweetheart / an absolute gem / very kind person</span><span class="mod-es-def">Ser muy buena persona, amable y generosa</span><span class="mod-ex">Tu abuela es un trozo de pan. Siempre cuida a todo el mundo.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser un gallina</span><span class="mod-en">🇺🇸 To be a coward / a chicken</span><span class="mod-es-def">Ser muy miedoso/a o cobarde</span><span class="mod-ex">—No quiero montar en esa montaña rusa. —¡Eres un gallina! Venga, no da miedo.</span></div>
+<div class="mod-card"><span class="mod-expr">Tener salero</span><span class="mod-en">🇺🇸 To have charm / charisma / to be funny and witty</span><span class="mod-es-def">Tener gracia natural; ser encantador/a y gracioso/a</span><span class="mod-ex">Ese profesor tiene mucho salero. Sus clases nunca son aburridas.</span></div>
+<div class="mod-card"><span class="mod-expr">Media naranja</span><span class="mod-en">🇺🇸 Soulmate / perfect partner / other half</span><span class="mod-es-def">La pareja perfecta; la persona ideal para uno</span><span class="mod-ex">Después de años buscando, creo que finalmente encontré a mi media naranja.</span></div>
+</div>
+</div>
+
+<div id="md_actions" class="mod-content">
+<div class="mod-grid">
+<div class="mod-card"><span class="mod-expr">Ir pitando / Ir volando</span><span class="mod-en">🇺🇸 To rush / to dash / to fly out the door</span><span class="mod-es-def">Ir muy rápido; marcharse corriendo</span><span class="mod-ex">—¿Ya te vas? —Sí, me voy pitando o pierdo el tren.</span></div>
+<div class="mod-card"><span class="mod-expr">En un santiamén / en cero coma</span><span class="mod-en">🇺🇸 In a flash / in no time / in a jiffy</span><span class="mod-es-def">Hacer algo extremadamente rápido</span><span class="mod-ex">Prepara las maletas. Lo hago en un santiamén.</span></div>
+<div class="mod-card"><span class="mod-expr">Ponerse las pilas</span><span class="mod-en">🇺🇸 To get one's act together / to step it up</span><span class="mod-es-def">Esforzarse, motivarse y empezar a trabajar en serio</span><span class="mod-ex">Si no te pones las pilas con el proyecto, nos van a echar del trabajo.</span></div>
+<div class="mod-card"><span class="mod-expr">Echar una mano</span><span class="mod-en">🇺🇸 To pitch in / to lend a hand / to help</span><span class="mod-es-def">Ayudar a alguien con una tarea o problema</span><span class="mod-ex">¿Me echas una mano con esta mudanza? Hay muchas cajas pesadas.</span></div>
+<div class="mod-card"><span class="mod-expr">Pasarse tres pueblos</span><span class="mod-en">🇺🇸 To go overboard / to cross the line</span><span class="mod-es-def">Excederse en algo; actuar de forma inapropiada</span><span class="mod-ex">Lo que hiciste en la fiesta estuvo mal. Te pasaste tres pueblos.</span></div>
+<div class="mod-card"><span class="mod-expr">Estar al loro</span><span class="mod-en">🇺🇸 To keep watch / to be on the ball / to pay attention</span><span class="mod-es-def">Estar atento/a; vigilar; estar al tanto de algo</span><span class="mod-ex">Hay examen mañana. Estás al loro, ¿verdad?</span></div>
+</div>
+</div>
+
+<div id="md_mental" class="mod-content">
+<div class="mod-grid">
+<div class="mod-card"><span class="mod-expr">Comerse el coco</span><span class="mod-en">🇺🇸 To overthink / to get in one's own head</span><span class="mod-es-def">Pensar demasiado en algo; preocuparse en exceso</span><span class="mod-ex">—¿Crees que le gusto? —Para de comerte el coco y pregúntale directamente.</span></div>
+<div class="mod-card"><span class="mod-expr">Cruzársele los cables</span><span class="mod-en">🇺🇸 To flip out / to short-circuit / to lose it</span><span class="mod-es-def">Perder el control por completo; actuar irracionalmente</span><span class="mod-ex">En el tráfico se le cruzaron los cables y empezó a gritar a todo el mundo.</span></div>
+<div class="mod-card"><span class="mod-expr">Írsele la olla</span><span class="mod-en">🇺🇸 To go off the deep end / to go bananas</span><span class="mod-es-def">Volverse loco/a o tener ideas completamente irracionales</span><span class="mod-ex">—Quiere vender todo y vivir en una cabaña sin internet. —Se le ha ido la olla.</span></div>
+<div class="mod-card"><span class="mod-expr">Ver todo de color de rosa</span><span class="mod-en">🇺🇸 To see the world through rose-tinted glasses</span><span class="mod-es-def">Ser extremadamente optimista; ignorar los problemas</span><span class="mod-ex">Dice que todo irá perfecto. Claramente ve todo de color de rosa.</span></div>
+<div class="mod-card"><span class="mod-expr">Me flipa / Me vuelve loco/a</span><span class="mod-en">🇺🇸 I'm obsessed / I'm crazy about it (positive)</span><span class="mod-es-def">Gustar muchísimo algo; estar apasionado/a por ello</span><span class="mod-ex">Me flipa el jazz. Podría escucharlo todo el día.</span></div>
+<div class="mod-card"><span class="mod-expr">¡Anda ya!</span><span class="mod-en">🇺🇸 No way! / Are you kidding me?! / Get outta here!</span><span class="mod-es-def">Incredulidad o sorpresa ante algo inesperado</span><span class="mod-ex">—He visto a tu cantante favorito en el supermercado. —¡Anda ya! ¿En serio?</span></div>
+</div>
+</div>
+
+<div id="md_size" class="mod-content">
+<div class="mod-grid">
+<div class="mod-card"><span class="mod-expr">Hacer una montaña de un grano de arena</span><span class="mod-en">🇺🇸 To make a mountain out of a molehill</span><span class="mod-es-def">Exagerar o dramatizar algo que es pequeño o simple</span><span class="mod-ex">Cálmate. Estás haciendo una montaña de un grano de arena. No es tan grave.</span></div>
+<div class="mod-card"><span class="mod-expr">Ser más largo que un día sin pan</span><span class="mod-en">🇺🇸 To be incredibly long and tedious / never-ending</span><span class="mod-es-def">Algo que parece interminable por lo largo y aburrido que es</span><span class="mod-ex">La reunión fue más larga que un día sin pan. ¡Duró cuatro horas!</span></div>
+<div class="mod-card"><span class="mod-expr">Ser más pesado que una vaca en brazos</span><span class="mod-en">🇺🇸 To be unbearably annoying / a total pain in the neck</span><span class="mod-es-def">Persona muy molesta que no para de insistir en algo</span><span class="mod-ex">Tu vecino es más pesado que una vaca en brazos. ¿Siempre llama a esas horas?</span></div>
+<div class="mod-card"><span class="mod-expr">Hasta decir basta</span><span class="mod-en">🇺🇸 To the max / until you've had more than enough</span><span class="mod-es-def">Hasta el límite absoluto; en cantidad excesiva</span><span class="mod-ex">Nos reímos hasta decir basta. Fue la noche más divertida de mi vida.</span></div>
+<div class="mod-card"><span class="mod-expr">Estar como sardinas en lata</span><span class="mod-en">🇺🇸 To be packed in like sardines / extremely cramped</span><span class="mod-es-def">No tener espacio; estar muy apretados en un lugar</span><span class="mod-ex">El concierto estaba lleno. Estábamos como sardinas en lata pero fue genial.</span></div>
+<div class="mod-card"><span class="mod-expr">Estar en el quinto pino</span><span class="mod-en">🇺🇸 To be in the middle of nowhere / miles from anywhere</span><span class="mod-es-def">Estar muy lejos, en un lugar remoto o difícil de llegar</span><span class="mod-ex">—¿Está lejos tu trabajo nuevo? —Está en el quinto pino. Tardo una hora.</span></div>
+</div>
+</div>
+
+</div><!-- /idioms -->
+
+<!-- SENTENCES - multiple exercise types -->
+<div id="sentences" class="section">
+<h1>📝 Práctica de Oraciones</h1>
+<p style="color:#aaa;font-size:13px;margin-bottom:14px">Multiple exercise types — translation, sentence transformation, creative writing, and error correction.</p>
+<div class="sent-tabs">
+ <span class="sent-tab active" onclick="showSentTab('st1',this)">🔄 Transformación</span>
+ <span class="sent-tab" onclick="showSentTab('st2',this)">🌐 Traducción EN→ES</span>
+ <span class="sent-tab" onclick="showSentTab('st3',this)">❌ Corrección de Errores</span>
+ <span class="sent-tab" onclick="showSentTab('st4',this)">✏️ Creación Libre</span>
+ <span class="sent-tab" onclick="showSentTab('st5',this)">💡 Ejemplos Modelo</span>
+</div>
+
+<!-- Tab 1: Transformation -->
+<div id="st1" class="sent-content active">
+<h3>🔄 Ejercicios de Transformación / Sentence Transformation</h3>
+<div class="fill-group">
+<h4>A) Directo → Indirecto / Direct → Reported Speech</h4>
+<p>1. "Tengo mucho trabajo hoy." → Dijo que <input type="text" data-ans="tenía"> mucho trabajo <input type="text" data-ans="ese día">.</p>
+<p>2. "Llamaré mañana." → Prometió que <input type="text" data-ans="llamaría"> <input type="text" data-ans="al día siguiente">.</p>
+<p>3. "¡Cierra la ventana!" → Le ordenó que <input type="text" data-ans="cerrara"> la ventana.</p>
+<p>4. "Llegué tarde ayer." → Confesó que <input type="text" data-ans="había llegado"> tarde <input type="text" data-ans="el día anterior">.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('st1a')">👁️ Ver respuestas</button>
+</div>
+<div id="st1a" class="ans-key">1. tenía / ese día · 2. llamaría / al día siguiente · 3. cerrara · 4. había llegado / el día anterior</div>
+</div>
+
+<div class="fill-group">
+<h4>B) Afirmativo → Negativo (cambio de modo)</h4>
+<p>1. Creo que ella <strong>tiene</strong> razón. → No creo que ella <input type="text" data-ans="tenga"> razón.</p>
+<p>2. Pienso que el problema <strong>es</strong> sencillo. → No pienso que el problema <input type="text" data-ans="sea"> sencillo.</p>
+<p>3. Opino que ellos <strong>saben</strong> la verdad. → No opino que ellos <input type="text" data-ans="sepan"> la verdad.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('st1b')">👁️ Ver respuestas</button>
+</div>
+<div id="st1b" class="ans-key">1. tenga · 2. sea · 3. sepan — <em>Affirmative opinion → indicative; Negative opinion → subjunctive</em></div>
+</div>
+
+<div class="fill-group">
+<h4>C) Indicativo → Subjuntivo con Aunque</h4>
+<p>1. Aunque <strong>llueve</strong>, salgo. (→ hipótesis futura)</p>
+<textarea class="trans-input" placeholder="Aunque llueva..."></textarea>
+<p>2. Aunque <strong>es</strong> caro, lo compra. (→ hipótesis)</p>
+<textarea class="trans-input" placeholder="Aunque sea..."></textarea>
+<div class="btn-row">
+ <button class="btn btn-gray" onclick="toggleAns('st1c')">👁️ Ver respuestas modelo</button>
+</div>
+<div id="st1c" class="ans-key">1. Aunque <strong>llueva</strong>, saldré igualmente. (future possibility → subjuntivo)<br>2. Aunque <strong>sea</strong> caro, lo comprará. (hypothetical → subjuntivo)</div>
+</div>
+</div>
+
+<!-- Tab 2: Translation EN→ES -->
+<div id="st2" class="sent-content">
+<h3>🌐 Traducción Inglés → Español</h3>
+<div class="fill-group">
+<h4>A) Oraciones de condicional / Conditional sentences</h4>
+<p>1. "If I had time, I would call you." (Type 2 conditional)</p>
+<textarea class="trans-input" placeholder="Si tuviera..."></textarea>
+<p>2. "If it had rained, we would have stayed home." (Type 3 conditional)</p>
+<textarea class="trans-input" placeholder="Si hubiera llovido..."></textarea>
+<p>3. "If you study, you will pass." (Type 1 conditional)</p>
+<textarea class="trans-input" placeholder="Si estudias..."></textarea>
+<div class="btn-row">
+ <button class="btn btn-gray" onclick="toggleAns('st2a')">👁️ Ver respuestas modelo</button>
+</div>
+<div id="st2a" class="ans-key">1. Si tuviera tiempo, te llamaría. (Si+Imperf.Subj→Condicional)<br>2. Si hubiera llovido, nos habríamos quedado en casa. (Si+Plusc.Subj→Cond.Perf.)<br>3. Si estudias, aprobarás. (Si+Pres.Indic→Futuro)</div>
+</div>
+
+<div class="fill-group">
+<h4>B) Pronombres y objetos / Pronouns and objects</h4>
+<p>1. "I gave it to her." (Use pronombres átonos)</p>
+<textarea class="trans-input" placeholder="Se lo..."></textarea>
+<p>2. "Can you help me?" (Two ways: before verb and attached)</p>
+<textarea class="trans-input" placeholder="¿Puedes ayudarme? / ¿Me puedes ayudar?"></textarea>
+<p>3. "He talks about himself all the time." (Reflexive / tónico)</p>
+<textarea class="trans-input" placeholder="Habla de sí mismo..."></textarea>
+<div class="btn-row">
+ <button class="btn btn-gray" onclick="toggleAns('st2b')">👁️ Ver respuestas modelo</button>
+</div>
+<div id="st2b" class="ans-key">1. Se lo di. (le+lo→se lo)<br>2. ¿Puedes ayudarme? / ¿Me puedes ayudar?<br>3. Habla de sí mismo todo el tiempo.</div>
+</div>
+
+<div class="fill-group">
+<h4>C) Modismos / Idioms — Translate using the correct Spanish idiom</h4>
+<p>1. "Stop overthinking it — it's not a big deal."</p>
+<textarea class="trans-input" placeholder="Para de comerte el coco..."></textarea>
+<p>2. "She always goes too far with her jokes."</p>
+<textarea class="trans-input" placeholder="Siempre se pasa tres pueblos..."></textarea>
+<p>3. "No matter how hard I try, I can't get it right."</p>
+<textarea class="trans-input" placeholder="Por más que intente..."></textarea>
+<div class="btn-row">
+ <button class="btn btn-gray" onclick="toggleAns('st2c')">👁️ Ver respuestas modelo</button>
+</div>
+<div id="st2c" class="ans-key">1. Para de comerte el coco, no es para tanto.<br>2. Siempre se pasa tres pueblos con sus bromas.<br>3. Por más que lo intente, no consigo hacerlo bien.</div>
+</div>
+</div>
+
+<!-- Tab 3: Error Correction -->
+<div id="st3" class="sent-content">
+<h3>❌ Corrección de Errores / Error Correction</h3>
+<div class="fill-group">
+<h4>Encuentra y corrige el error en cada oración / Find and correct the error</h4>
+<p>1. ❌ "Aunque llueva ayer, salimos." → ✅ <input type="text" data-ans="llovió" style="width:120px"></p>
+<p>2. ❌ "No creo que ella tiene razón." → ✅ No creo que ella <input type="text" data-ans="tenga"> razón.</p>
+<p>3. ❌ "Le lo compré en la tienda." → ✅ <input type="text" data-ans="se lo"> compré en la tienda.</p>
+<p>4. ❌ "Si tengo tiempo, iría." → ✅ Si <input type="text" data-ans="tuviera"> tiempo, iría.</p>
+<p>5. ❌ "Dijo que vendrá mañana." → ✅ Dijo que <input type="text" data-ans="vendría"> <input type="text" data-ans="al día siguiente">.</p>
+<p>6. ❌ "Busque → yo busqué" → ✅ <input type="text" data-ans="busqué"> (ya está correcto: -car→qu)</p>
+<p>7. ❌ "Para mio, este libro es interesante." → ✅ Para <input type="text" data-ans="mí">, este libro es interesante.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('st3a')">👁️ Ver respuestas</button>
+</div>
+<div id="st3a" class="ans-key">1. llovió (past real fact→indefinido) · 2. tenga (negative opinion→subj.) · 3. se lo (le+lo→se lo) · 4. tuviera (Si+hypothesis→imperf.subj.) · 5. vendría/al día siguiente (reported speech backshift) · 6. busqué (-car→qu: correct!) · 7. mí (stressed pronoun after preposition)</div>
+</div>
+
+<div class="fill-group">
+<h4>Corrección de acentuación / Accent correction — Add the missing tilde where needed</h4>
+<p>1. El medico llego tarde. → El <input type="text" data-ans="médico"> <input type="text" data-ans="llegó"> tarde.</p>
+<p>2. ¿Por que no viniste? → ¿<input type="text" data-ans="Por qué"> no viniste?</p>
+<p>3. El es mi amigo y su hermano tambien. → <input type="text" data-ans="Él"> es mi amigo y su hermano <input type="text" data-ans="también">.</p>
+<p>4. Tu sabes que tu libro esta aqui. → <input type="text" data-ans="Tú"> sabes que tu libro <input type="text" data-ans="está"> aquí.</p>
+<div class="btn-row">
+ <button class="btn btn-green" onclick="checkFill(this)">✅ Comprobar</button>
+ <button class="btn btn-gray" onclick="toggleAns('st3b')">👁️ Ver respuestas</button>
+</div>
+<div id="st3b" class="ans-key">médico/llegó · Por qué · Él/también · Tú/está</div>
+</div>
+</div>
+
+<!-- Tab 4: Free Creation -->
+<div id="st4" class="sent-content">
+<h3>✏️ Creación Libre / Creative Writing Practice</h3>
+<p style="color:#aaa;font-size:13px;margin-bottom:12px">Write your own sentences using each structure. There's no single correct answer — focus on using the structure correctly!</p>
+<div class="fill-group">
+<h4>A) Usa estas estructuras / Use these structures</h4>
+<p><strong>1.</strong> Aunque + Indicativo (real fact):</p>
+<textarea class="trans-input" placeholder="Aunque + indicativo..."></textarea>
+<p><strong>2.</strong> Aunque + Subjuntivo (hypothetical):</p>
+<textarea class="trans-input" placeholder="Aunque + subjuntivo..."></textarea>
+<p><strong>3.</strong> No creo / pienso / opino que + Subjuntivo:</p>
+<textarea class="trans-input" placeholder="No creo que..."></textarea>
+<p><strong>4.</strong> Por más que + Subjuntivo:</p>
+<textarea class="trans-input" placeholder="Por más que..."></textarea>
+<p><strong>5.</strong> Si + Imperfecto de Subjuntivo + Condicional:</p>
+<textarea class="trans-input" placeholder="Si tuviera/fuera/pudiera..."></textarea>
+<p><strong>6.</strong> Usa un modismo de Zunsún en contexto:</p>
+<textarea class="trans-input" placeholder="Ej: meter la pata, ponerse las pilas, echar una mano..."></textarea>
+<p><strong>7.</strong> Estilo indirecto (dijo que + imperfecto):</p>
+<textarea class="trans-input" placeholder="Dijo que..."></textarea>
+<p><strong>8.</strong> Pronombres átonos CD+CI en la misma oración:</p>
+<textarea class="trans-input" placeholder="Se lo..., me lo..., te lo..."></textarea>
+<div class="btn-row">
+ <button class="btn btn-gray" onclick="toggleAns('st4a')">👁️ Ver ejemplos modelo</button>
+</div>
+<div id="st4a" class="ans-key">
+1. Aunque <strong>hace</strong> frío hoy, voy a salir a correr. (real fact → indicativo)<br>
+2. Aunque <strong>llueva</strong> mañana, iremos a la playa de todas formas. (possible/future → subjuntivo)<br>
+3. No creo que el examen <strong>sea</strong> tan difícil como dicen. (negative opinion → subjuntivo)<br>
+4. Por más que <strong>estudie</strong>, este tema siempre me resulta confuso. (por más que → siempre subjuntivo)<br>
+5. Si <strong>tuviera</strong> más dinero, <strong>viajaría</strong> por todo el mundo. (hypothetical)<br>
+6. Tengo que <strong>ponerme las pilas</strong> porque el proyecto es para la semana que viene.<br>
+7. Me dijo que <strong>llegaría</strong> tarde y que no <strong>me preocupara</strong>. (backshift)<br>
+8. ¿El informe? Ya <strong>se lo</strong> entregué al director esta mañana. (le+lo→se lo)
+</div>
+</div>
+</div>
+
+<!-- Tab 5: Model Examples -->
+<div id="st5" class="sent-content">
+<h3>💡 Ejemplos Modelo — Model Sentences</h3>
+<div class="card">
+<h3>Correlación Temporal / Sequence of Tenses</h3>
+<table>
+<tr><th>Estructura</th><th>Ejemplo</th><th>English</th></tr>
+<tr><td>Pres. + Pres. Subj.</td><td>Espero que <strong>llegues</strong> pronto.</td><td>I hope you arrive soon.</td></tr>
+<tr><td>Past + Imperf. Subj.</td><td>Esperaba que <strong>llegaras</strong> pronto.</td><td>I hoped you would arrive soon.</td></tr>
+<tr><td>Si + Pres. → Futuro</td><td>Si <strong>estudias</strong>, <strong>aprobarás</strong>.</td><td>If you study, you'll pass.</td></tr>
+<tr><td>Si + Imperf. Subj. → Cond.</td><td>Si <strong>tuvieras</strong> tiempo, <strong>vendrías</strong>.</td><td>If you had time, you would come.</td></tr>
+<tr><td>Si + Plusc. Subj. → Cond. Perf.</td><td>Si <strong>hubiera</strong> sabido, <strong>habría llamado</strong>.</td><td>If I had known, I would have called.</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Pronombres en acción / Pronouns in Action</h3>
+<table>
+<tr><th>Situación</th><th>Ejemplo</th><th>English</th></tr>
+<tr><td>CD 3ª persona</td><td>Vi <strong>la</strong> película → <strong>La</strong> vi.</td><td>I watched the film → I watched it.</td></tr>
+<tr><td>CI + CD → se lo</td><td>Le di el libro → <strong>Se lo</strong> di.</td><td>I gave him the book → I gave it to him.</td></tr>
+<tr><td>Enclítico (infinitivo)</td><td>Voy a comprár<strong>melo</strong>.</td><td>I'm going to buy it for myself.</td></tr>
+<tr><td>Tónico tras prep.</td><td>Es para <strong>mí</strong>, no para <strong>ti</strong>.</td><td>It's for me, not for you.</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Estilo Indirecto / Reported Speech</h3>
+<table>
+<tr><th>Dijo / Preguntó…</th><th>Directo</th><th>Indirecto</th></tr>
+<tr><td>afirmativo</td><td>"Tengo hambre."</td><td>Dijo que <strong>tenía</strong> hambre.</td></tr>
+<tr><td>pregunta sí/no</td><td>"¿Vienes?"</td><td>Preguntó si <strong>venía</strong>.</td></tr>
+<tr><td>pregunta con qué/cuándo</td><td>"¿Cuándo llegaste?"</td><td>Preguntó cuándo <strong>había llegado</strong>.</td></tr>
+<tr><td>orden</td><td>"¡Habla más despacio!"</td><td>Le pidió que <strong>hablara</strong> más despacio.</td></tr>
+</table>
+</div>
+</div>
+
+</div><!-- /sentences -->
+
+<!-- CHAT TUTOR -->
+<div id="chat" class="section">
+<h1>🤖 Tutor Virtual – Nivel 6</h1>
+<p style="color:#aaa;margin-bottom:14px">Pregunta sobre cualquier concepto de Nivel 6. Escribe en español o inglés. / Ask about any Nivel 6 topic in Spanish or English.</p>
+<div id="chatBox">
+ <div class="msg-bot">¡Hola! Soy tu tutor de Español Nivel 6. Puedo ayudarte con: correlación temporal, pronombres, aunque/por más que, subjuntivo, prefijos/sufijos, estilo indirecto, acentuación, modismos y más. ¿Sobre qué quieres preguntar? 😊<br><br>Hello! I can also explain in English if you prefer — just ask! Topics: sequence of tenses, pronouns, subjunctive, reported speech, idioms, accentuation and more.</div>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+ <input id="chatInput" type="text" placeholder="Escribe tu pregunta / Ask your question..." onkeydown="if(event.key==='Enter')sendChat()">
+ <button class="btn" onclick="sendChat()">Enviar</button>
+</div>
+<div style="margin-top:12px;color:#666;font-size:12px">💡 Prueba: "correlación temporal" · "aunque indicativo subjuntivo" · "pronombres átonos" · "meter la pata" · "tilde diacrítica" · "sequence of tenses" · "reported speech"</div>
+</div><!-- /chat -->
+
+<script>
+// ==================== NAVIGATION ====================
+function showSection(id){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById(id);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  document.querySelectorAll('#topnav a').forEach(function(a){
+    var oc=a.getAttribute('onclick')||'';
+    a.classList.toggle('active',oc.indexOf("'"+id+"'")!==-1);
+  });
+}
+function showWeek(id,el){
+  document.querySelectorAll('.week-content').forEach(function(c){c.classList.remove('active');});
+  var w=document.getElementById(id);if(w)w.classList.add('active');
+  document.querySelectorAll('.week-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+}
+function showPracTab(id,el){
+  document.querySelectorAll('.prac-content').forEach(function(c){c.classList.remove('active');});
+  var p=document.getElementById(id);if(p)p.classList.add('active');
+  document.querySelectorAll('.prac-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+}
+function showIdiomsTab(id,el){
+  document.querySelectorAll('.idiom-content').forEach(function(c){c.classList.remove('active');});
+  var p=document.getElementById(id);if(p)p.classList.add('active');
+  document.querySelectorAll('.idiom-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+}
+function showModTab(id,el){
+  document.querySelectorAll('.mod-content').forEach(function(c){c.classList.remove('active');});
+  var p=document.getElementById(id);if(p)p.classList.add('active');
+  document.querySelectorAll('.mod-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+}
+function showConjTab(id,el){
+  document.querySelectorAll('.conj-content').forEach(function(c){c.classList.remove('active');});
+  var p=document.getElementById(id);if(p)p.classList.add('active');
+  document.querySelectorAll('.conj-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+}
+function showSentTab(id,el){
+  document.querySelectorAll('.sent-content').forEach(function(c){c.classList.remove('active');});
+  var p=document.getElementById(id);if(p)p.classList.add('active');
+  document.querySelectorAll('.sent-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+}
+
+// ==================== FLASHCARDS ====================
+var fcDecks={
+ correlacion:[
+  {f:"Si + Presente Indicativo → ?",b:"Presente o Futuro de Indicativo\n'Si tengo tiempo, iré / vengo'"},
+  {f:"Si + Imperfecto Subjuntivo → ?",b:"Condicional\n'Si tuviera tiempo, iría'\n(If I had time, I would go)"},
+  {f:"Si + Pluscuamperfecto Subjuntivo → ?",b:"Condicional Perfecto\n'Si hubiera tenido tiempo, habría ido'\n(If I had had time, I would have gone)"},
+  {f:"Quiero que ella… ¿qué tiempo sigue?",b:"Presente de Subjuntivo\n'Quiero que ella venga'\n(I want her to come)"},
+  {f:"Quería que ella… ¿qué tiempo sigue?",b:"Imperfecto de Subjuntivo\n'Quería que ella viniera'\n(I wanted her to come)"},
+  {f:"Cuando + futuro: ¿indicativo o subjuntivo?",b:"Subjuntivo\n'Te llamo cuando llegues'\n(I'll call you when you arrive — not yet happened)"},
+  {f:"Cuando + pasado: ¿indicativo o subjuntivo?",b:"Indicativo\n'Te llamé cuando llegaste'\n(I called you when you arrived — past fact)"},
+  {f:"¿Qué es la 'correlación de tiempos'?",b:"The rule that the tense in the subordinate clause depends on the tense in the main clause."}
+ ],
+ pronombres:[
+  {f:"Pronombres tónicos: ¿cuándo se usan?",b:"Como sujeto o después de preposición\nyo, tú, él, ella, Ud., nosotros, ellos\n(stressed / independent pronouns)"},
+  {f:"Después de preposición: yo→? / tú→?",b:"yo → mí (a mí, para mí)\ntú → ti (para ti)\ncon yo/tú→conmigo, contigo"},
+  {f:"Pronombres átonos CD (3ª persona)",b:"lo, la (singular)\nlos, las (plural)\n= him, her, it, them (direct object)"},
+  {f:"Pronombres átonos CI (3ª persona)",b:"le (singular) → les (plural)\n= to him/her/them (indirect object)\n⚠️ le→SE before lo/la/los/las"},
+  {f:"le + lo = ?",b:"→ SE LO\n'Le compro el libro' → 'Se lo compro'\n(I buy it for him/her)"},
+  {f:"¿Qué son pronombres enclíticos?",b:"Van unidos DESPUÉS del verbo:\n- Infinitivo: dárme-lo\n- Gerundio: comprándose-lo\n- Imperativo: dá-se-lo"},
+  {f:"Pronombres reflexivos",b:"me, te, se, nos, os, se\n'Yo me lavo' (I wash myself)\n'Ella se peina' (She combs her hair)"},
+  {f:"'sí mismo' vs 'se'",b:"sí mismo = tónico reflexivo (after prep)\n'Habla de sí mismo' (He talks about himself)\nse = átono reflexivo (before verb)"}
+ ],
+ irregulares:[
+  {f:"PODER – Presente (o→ue)",b:"puedo · puedes · puede\npodemos · podéis · pueden\n(can / to be able to)"},
+  {f:"TENER – Pretérito Indefinido (tuve…)",b:"tuve · tuviste · tuvo\ntuvimos · tuvisteis · tuvieron"},
+  {f:"VENIR – Futuro (vendr-)",b:"vendré · vendrás · vendrá\nvendremos · vendréis · vendrán"},
+  {f:"HACER – Pretérito Indefinido (hic-/hiz-)",b:"hice · hiciste · hizo\nhicimos · hicisteis · hicieron\n⚠️ hizo (not 'hizó' or 'hicó')"},
+  {f:"DECIR – Presente + Gerundio",b:"digo · dices · dice · decimos · decís · dicen\nGerundio: diciendo\nPartic.: dicho (irregular!)"},
+  {f:"SER – Pretérito Indefinido",b:"fui · fuiste · fue\nfuimos · fuisteis · fueron\n(¡igual que IR!)"},
+  {f:"QUERER – Pretérito Indefinido (quis-)",b:"quise · quisiste · quiso\nquisimos · quisisteis · quisieron"},
+  {f:"SALIR – Futuro / Condicional",b:"Futuro: saldré · saldrás · saldrá…\nCondicional: saldría · saldrías…\nImperativo tú: sal"}
+ ],
+ ortografia:[
+  {f:"-CAR en pretérito indefinido (yo)",b:"c → qu (ante -e)\ntocar → toqué\nbuscar → busqué\npracticar → practiqué"},
+  {f:"-GAR en pretérito indefinido (yo)",b:"g → gu (ante -e)\nllegar → llegué\npagar → pagué\nnavegar → navegué"},
+  {f:"-ZAR en pretérito indefinido (yo)",b:"z → c (ante -e)\nempezar → empecé\ncruzar → crucé\nanzar → alcancé"},
+  {f:"-GER/-GIR en presente (yo)",b:"g → j (ante -a, -o)\ncoger → cojo\ndirigir → dirijo\nproteger → protejo"},
+  {f:"-GUIR en presente (yo)",b:"gu → g (ante -a, -o)\nseguir → sigo\nconseguir → consigo\ndistinguir → distingo"},
+  {f:"vocal + -CER/-CIR en presente (yo)",b:"c → zc (ante -o)\nconocer → conozco\nparecer → parezco\nnacer → nazco"},
+  {f:"-UIR en presente",b:"añade -y- (ante a, e, o)\nconstruir → construyo, construyes…\nhuir → huyo, huyes…"}
+ ],
+ prefijos:[
+  {f:"Prefijo A- / AN- (negation)",b:"a- (before consonant), an- (before vowel)\nAmoral, apolítico\nAnormal, anárquico"},
+  {f:"Prefijo ANTI- (against)",b:"Contra algo\nAntivirus, anticuerpo\nAnticonstitucional"},
+  {f:"Prefijo DES- (un-, reverse)",b:"Negación o acción inversa\nDeshacer (to undo)\nDespeinar, desterrar, desconectar"},
+  {f:"Prefijo EX- (former)",b:"Que ha dejado de ser\nExministro (former minister)\nExnovio, expresidente"},
+  {f:"Prefijo RE- (again/re-)",b:"Repetición o intensificación\nRehacer (to redo)\nRecalentar, releer, reconocer"},
+  {f:"Prefijos intensivos (4 principales)",b:"ultra-, super-, archi-, hiper-\n+ sufijo -ísimo\nUltraligero, supercariñoso, archifamoso, hipertenso"},
+  {f:"Sufijos aumentativos (3 principales)",b:"-azo/a → perrazo (big dog)\n-ón/-ona → sillón (big chair)\n-ote/-ota → gafotas (big glasses)"},
+  {f:"Sufijos diminutivos (3 principales)",b:"-ito/-ita → casita (little house)\n-illo/-illa → perrillo\n-ín/-ina → tontín"},
+  {f:"Sufijo -MENTE (adverbs)",b:"Forma adverbios de modo (how)\nRápido → rápidamente (quickly)\nFeliz → felizmente (happily)"},
+  {f:"Sufijo -ÍSIMO/A (superlative)",b:"Superlativo absoluto = very/extremely\nCaro → carísimo (very expensive)\nFácil → facilísimo (very easy)"}
+ ],
+ modismos:[
+  {f:"Meter la pata",b:"🇺🇸 To put your foot in it\nCometer un error / decir algo inapropiado\n'He metido la pata con lo que dije'"},
+  {f:"Dar en el blanco",b:"🇺🇸 To hit the nail on the head\nAcertar exactamente\n'¡Has dado en el blanco!'"},
+  {f:"Echar una mano",b:"🇺🇸 To lend a hand / to help\nAyudar a alguien\n'¿Puedes echarme una mano?'"},
+  {f:"Ponerse las pilas",b:"🇺🇸 To get one's act together\nEsforzarse y trabajar con energía\n'¡Ponte las pilas para el examen!'"},
+  {f:"Írsele la olla",b:"🇺🇸 To go off the deep end / to go crazy\nVolverse loco o actuar irracionalmente\n'Se le ha ido la olla'"},
+  {f:"Media naranja",b:"🇺🇸 Soulmate / perfect partner\nLa pareja perfecta\n'Encontré a mi media naranja'"},
+  {f:"No tener ni pies ni cabeza",b:"🇺🇸 To make no sense / be incoherent\nNo tener lógica ni coherencia\n'Esto no tiene ni pies ni cabeza'"},
+  {f:"Al pie de la letra",b:"🇺🇸 To the letter / exactly as told\nSeguir instrucciones exactamente\n'Sigue las instrucciones al pie de la letra'"},
+  {f:"Dar la vuelta a la tortilla",b:"🇺🇸 To turn the tables\nCambiar la situación completamente\n'Podemos darle la vuelta a la tortilla'"},
+  {f:"Comerse el coco",b:"🇺🇸 To overthink / rack one's brain\nPensar obsesivamente en algo\n'Para de comerte el coco'"},
+  {f:"Estar al loro",b:"🇺🇸 To keep watch / stay alert\nEstar atento/a a lo que pasa\n'Yo estoy al loro'"},
+  {f:"Pasarse tres pueblos",b:"🇺🇸 To go too far / cross the line\nExcederse; hacer algo inapropiado\n'Te has pasado tres pueblos'"},
+  {f:"¡Anda ya!",b:"🇺🇸 No way! / Get out of here!\nExpresión de incredulidad\n'¿Has visto a Messi? —¡Anda ya!'"},
+  {f:"Ser la oveja negra",b:"🇺🇸 The black sheep\nLa persona que no encaja en el grupo\n'Es la oveja negra de la familia'"},
+  {f:"Cantarle las cuarenta",b:"🇺🇸 To give someone a piece of your mind\nReñir; decirle la verdad directamente\n'Le voy a cantar las cuarenta'"}
+ ],
+ acentuacion:[
+  {f:"Palabras AGUDAS: ¿cuándo llevan tilde?",b:"Stress on LAST syllable\nTilde if ending: -N, -S or VOWEL\nSalón ✓ · Compás ✓ · Café ✓ · Hotel ✗"},
+  {f:"Palabras LLANAS: ¿cuándo llevan tilde?",b:"Stress on 2ND-TO-LAST syllable\nTilde if ending is NOT -N, -S or vowel\nÁrbol ✓ · Lápiz ✓ · Casa ✗ · Examen ✗"},
+  {f:"Palabras ESDRÚJULAS: ¿llevan tilde?",b:"Stress on 3RD-TO-LAST syllable\nALWAYS get a tilde!\nMédico ✓ · Rápido ✓ · Música ✓"},
+  {f:"Palabras SOBREESDRÚJULAS: ¿llevan tilde?",b:"Stress BEFORE 3rd-to-last syllable\nALWAYS get a tilde!\nCuéntaselo ✓ · Dímelo ✓"},
+  {f:"¿Qué es un diptongo? / What is a diphthong?",b:"2 vowels in the SAME syllable\nWeak (i/u) + Strong (a/e/o) or weak+weak\nAi-re, gua-po, ciu-dad, deu-da"},
+  {f:"¿Qué es un hiato? / What is a hiatus?",b:"2 vowels in SEPARATE syllables\nStrong + Strong: le-ón, te-a-tro\nStressed weak vowel: pa-ís, Ra-úl (TILDE!)"},
+  {f:"Tilde diacrítica: él vs el",b:"ÉL (accent) = personal pronoun = HE\nEL (no accent) = definite article = THE\n'Él llegó primero / El libro es mío'"},
+  {f:"Tilde diacrítica: más vs mas",b:"MÁS (accent) = more (quantity adverb)\n'Quiero más café'\nMAS (no accent) = but (literary conjunction)\n'Vine, mas llegué tarde'"},
+  {f:"Tilde diacrítica: aún vs aun",b:"AÚN (accent) = todavía = still/yet\n'Aún no ha llegado'\nAUN (no accent) = incluso = even\n'Aun sin dinero, fue'"},
+  {f:"Por qué / Porque / Porqué",b:"¿POR QUÉ? = why? (question)\nPORQUE = because (conjunction)\nPORQUÉ (noun) = the reason\n'No sé el porqué de todo esto'"}
+ ],
+ siglas:[
+  {f:"ONU",b:"Organización de las Naciones Unidas\n🇺🇸 United Nations (UN)\nSigla: se deletrea O-N-U"},
+  {f:"OMS",b:"Organización Mundial de la Salud\n🇺🇸 World Health Organization (WHO)\nSigla: se deletrea O-M-S"},
+  {f:"UNESCO",b:"Org. para la Educación, Ciencia y Cultura\n🇺🇸 UNESCO\nAcrónimo: se pronuncia como palabra"},
+  {f:"SIDA",b:"Síndrome de Inmunodeficiencia Adquirida\n🇺🇸 AIDS (Acquired Immunodeficiency Syndrome)\nAcrónimo: se pronuncia SIDA"},
+  {f:"ADN",b:"Ácido Desoxirribonucleico\n🇺🇸 DNA (Deoxyribonucleic Acid)\nSigla: se deletrea A-D-N"},
+  {f:"PIB",b:"Producto Interno Bruto\n🇺🇸 GDP (Gross Domestic Product)\nSigla: se deletrea P-I-B"},
+  {f:"NASA",b:"National Aeronautics and Space Administration\nAcrónimo: se pronuncia como palabra"},
+  {f:"¿Diferencia entre sigla y acrónimo?",b:"SIGLA: letras iniciales, se deletrea letra por letra\nONU, FBI, PIB\nACRÓNIMO: sigla que se pronuncia como palabra\nSIDA, NASA, UNESCO, OVNI"},
+  {f:"Sr. / Sra. / Srta.",b:"Señor / Señora / Señorita\nAbreviatura (nota el punto final)\n🇺🇸 Mr. / Mrs. / Miss"},
+  {f:"¿Diferencia abreviatura vs sigla?",b:"ABREVIATURA: letras reducidas de una palabra, lleva punto\nSr., pág., etc., Dr., Prof.\nSIGLA: iniciales de varias palabras, sin punto\nONU, FBI, OMS"}
+ ]
+};
+var currentDeck=[], currentCard=0;
+function loadDeck(name){
+  currentDeck=fcDecks[name]?fcDecks[name].slice():[];
+  currentCard=0; renderCard();
+}
+function renderCard(){
+  var fc=document.getElementById('flashcard');
+  if(fc)fc.classList.remove('flipped');
+  var cd=currentDeck[currentCard];
+  if(!cd)return;
+  var front=document.getElementById('fcFrontText');
+  var back=document.getElementById('fcBackText');
+  if(front)front.innerHTML=cd.f.replace(/\n/g,'<br>');
+  if(back)back.innerHTML=cd.b.replace(/\n/g,'<br>');
+  var pr=document.getElementById('fcProgress');
+  if(pr)pr.textContent='Tarjeta '+(currentCard+1)+' de '+currentDeck.length;
+}
+function flipCard(){var fc=document.getElementById('flashcard');if(fc)fc.classList.toggle('flipped');}
+function nextCard(){currentCard=(currentCard+1)%currentDeck.length;renderCard();}
+function prevCard(){currentCard=(currentCard-1+currentDeck.length)%currentDeck.length;renderCard();}
+function shuffleDeck(){for(var i=currentDeck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=currentDeck[i];currentDeck[i]=currentDeck[j];currentDeck[j]=t;}currentCard=0;renderCard();}
+window.addEventListener('load',function(){loadDeck('correlacion');});
+
+// ==================== KAHOOT ====================
+var kahootQs=[
+ {q:"¿Cuál es la forma correcta del verbo 'tocar' en la 1ª persona del pretérito indefinido?",opts:["tocé","toqué","toció","tocué"],ans:1,exp:"'-car' cambia a '-qu' ante 'e' para mantener el sonido /k/: toqué"},
+ {q:"'Aunque llueve, salgo.' ¿Qué modo verbal se usa después de 'aunque'?",opts:["Subjuntivo","Indicativo","Imperativo","Infinitivo"],ans:1,exp:"Aunque + Indicativo = hecho real ya ocurrido o conocido. I'm going out even though it IS raining."},
+ {q:"'Aunque llueva, saldré.' ¿Qué modo verbal se usa?",opts:["Indicativo","Imperativo","Subjuntivo","Gerundio"],ans:2,exp:"Aunque + Subjuntivo = situación hipotética o futura (it might rain). Even IF it rains, I'll go out."},
+ {q:"¿Cuál es el pronombre personal tónico correcto después de preposición para 'yo'?",opts:["yo","me","mí","mi"],ans:2,exp:"Después de preposición: para mí, a mí, de mí (nunca 'yo'). Note: 'mi' (no accent) is the possessive adjective."},
+ {q:"'No creo que ella _____ (venir).' ¿Qué forma es correcta?",opts:["viene","vendrá","venga","vino"],ans:2,exp:"Verbo de opinión negativo (no creo que) + que → Subjuntivo presente: venga. Affirmative: 'Creo que ella viene' (indicativo)"},
+ {q:"¿Qué significa el modismo 'meter la pata'?",opts:["Poner el pie en algo","Cometer un error / gaffe","Ayudar a alguien","Correr muy rápido"],ans:1,exp:"'Meter la pata' = to put one's foot in it / make a blunder. Ej: 'He metido la pata con lo que dije en la reunión'"},
+ {q:"¿Cuándo llevan tilde las palabras AGUDAS?",opts:["Siempre","Nunca","Cuando terminan en n, s o vocal","Cuando terminan en consonante"],ans:2,exp:"Aguda: stress on LAST syllable. Gets accent mark if it ends in -n, -s, or a vowel: sa-LÓN ✓, com-PÁS ✓, ca-FÉ ✓, ho-TEL ✗"},
+ {q:"La sílaba tónica de 'médico' está en la…",opts:["Última sílaba","Penúltima sílaba","Antepenúltima sílaba","Todas iguales"],ans:2,exp:"Mé-di-co → stress on antepenúltima (3rd-to-last) = esdrújula → ALWAYS gets a tilde"},
+ {q:"'Se lo compro' — ¿A qué equivale el 'se' aquí?",opts:["Pronombre reflexivo","Le (CI) cuando va antes de lo/la","Se pasivo","Verbo ser"],ans:1,exp:"Le + lo → se lo. 'Le compro el libro a ella' → 'Se lo compro'. This happens whenever CI (le/les) precedes CD (lo/la/los/las)."},
+ {q:"¿Qué significa el modismo 'echar una mano'?",opts:["Lanzar la mano","Ayudar a alguien","Saludar a alguien","Rendirse"],ans:1,exp:"'Echar una mano' = to lend a hand / help. '¿Puedes echarme una mano con esto?' = Can you help me with this?"},
+ {q:"¿Cuál es el cambio ortográfico de '-gar' en pretérito indefinido (yo)?",opts:["g→j","g→gu","g→gue","gu→g"],ans:1,exp:"'-gar' → g+gu ante 'e': llegar→llegué, pagar→pagué. This preserves the hard /g/ sound before the -e ending."},
+ {q:"'Si tuviera tiempo, iría.' — ¿Qué tipo de condicional es?",opts:["Real / probable (Type 1)","Hipotético presente/futuro (Type 2)","Irreal pasado (Type 3)","Futuro simple"],ans:1,exp:"Si + imperfecto subjuntivo → condicional = Type 2 (hypothetical/unlikely in present or future). 'If I had time (but I don't), I would go.'"},
+ {q:"¿Qué significa el prefijo 'des-'?",opts:["Debajo de","Negación o acción inversa","Unión con algo","Encima de"],ans:1,exp:"Des- = negation or reverse action: deshacer (to undo), despeinar (to mess up hair), desconectar (to disconnect)"},
+ {q:"¿Cuándo se usa el sufijo '-ísimo/-ísima'?",opts:["Forma diminutivos","Forma peyorativos","Superlativo absoluto (very/extremely)","Forma aumentativos"],ans:2,exp:"-ísimo/a = superlativo absoluto (absolute superlative): caro→carísimo (very expensive), fácil→facilísimo (very easy)"},
+ {q:"¿Qué significa 'ponerse las pilas'?",opts:["Comprar baterías","Cansarse y rendirse","Ponerse a trabajar con energía y esfuerzo","Dormirse rápido"],ans:2,exp:"'Ponerse las pilas' = to get one's act together / to buckle down. Lit: to put in (one's) batteries. '¡Ponte las pilas para el examen!'"},
+ {q:"¿Cuál es la forma correcta de 'conocer' en presente yo?",opts:["conoce","conozco","conocio","conosco"],ans:1,exp:"Vocal + -cer/-cir: c→zc ante -o: conocer→conozco. Also: parecer→parezco, nacer→nazco, yacer→yazco"},
+ {q:"La tilde diacrítica 'él' (con tilde) es…",opts:["Artículo determinado (the)","Pronombre personal (he)","Adjetivo posesivo","Conjunción"],ans:1,exp:"ÉL (con tilde) = pronombre personal = he/him. EL (sin tilde) = artículo = the. 'Él me dio el libro' = He gave me the book."},
+ {q:"¿Qué significa 'ser la oveja negra'?",opts:["Tener pelo negro","No encajar en el grupo; ser diferente","Ser el mejor del grupo","Ser muy honesto"],ans:1,exp:"'Ser la oveja negra' = to be the black sheep = the person who doesn't fit in the group. 'Soy la oveja negra de mi familia'"},
+ {q:"¿Cuándo llevan tilde las palabras ESDRÚJULAS?",opts:["Nunca","Solo ante vocal siguiente","Cuando terminan en consonante","SIEMPRE"],ans:3,exp:"Esdrújulas (stress on antepenúltima / 3rd-to-last) ALWAYS get a tilde: médico ✓, rápido ✓, música ✓, lógico ✓"},
+ {q:"'Quería que ella viniera.' — 'viniera' es…",opts:["Presente de subjuntivo","Imperfecto de subjuntivo","Futuro de indicativo","Condicional"],ans:1,exp:"Verbo principal en pasado (quería) → imperfecto de subjuntivo en la subordinada (viniera). Sequence of tenses rule."},
+ {q:"¿Qué significa ONU?",opts:["Organización Norte Unida","Organización de las Naciones Unidas","Oficina Nacional de Uruguay","Orden Nórdica Unida"],ans:1,exp:"ONU = Organización de las Naciones Unidas = United Nations (UN). Es una SIGLA: se deletrea O-N-U, no se pronuncia como palabra."},
+ {q:"¿Qué diferencia hay entre diptongo e hiato?",opts:["No hay diferencia práctica","Diptongo: 2 vocales en misma sílaba; Hiato: en sílabas distintas","Hiato tiene tres vocales siempre","Diptongo solo existe con consonantes"],ans:1,exp:"Diptongo: 2 vowels in SAME syllable (ai-re, gua-po). Hiato: 2 vowels in SEPARATE syllables (le-ón, pa-ís). Stressed weak vowels break diphthongs!"},
+ {q:"¿Qué significa 'írsele la olla' a alguien?",opts:["Perder una olla de cocina","Volverse loco / perder la razón","Irse de viaje solo","Olvidar algo importante"],ans:1,exp:"'Írsele la olla' = to go off the deep end / to go crazy. 'Luis quiere mudarse a Siberia. Se le ha ido la olla.'"},
+ {q:"'MÁS' vs 'MAS': ¿cuál es la conjunción equivalente a 'pero'?",opts:["Más (con tilde)","Mas (sin tilde)","Ambas pueden usarse","Ninguna de las dos"],ans:1,exp:"MAS (sin tilde) = conjunción adversativa literaria = 'pero'. 'Vine, mas llegué tarde.' — MÁS (con tilde) = adverbio de cantidad = more."},
+ {q:"¿Qué cambio hace el verbo 'dirigir' en yo presente?",opts:["yo dirigo","yo dirijo","yo dirige","yo dirigio"],ans:1,exp:"-gir: g→j ante -o/-a (to preserve the /x/ sound): dirigir→dirijo. Also: coger→cojo, elegir→elijo, exigir→exijo"}
+];
+var kahootIdx=0, kahootScore=0, kahootTimer=null, kahootTimeLeft=0, kahootAnswered=false;
+var kColors=['#e74c3c','#3498db','#27ae60','#f39c12'];
+function startKahoot(){
+  kahootIdx=0;kahootScore=0;kahootAnswered=false;
+  document.getElementById('kahootStart').style.display='none';
+  document.getElementById('kahootGame').style.display='block';
+  document.getElementById('kahootFinal').style.display='none';
+  showKahootQ();
+}
+function showKahootQ(){
+  if(kahootIdx>=kahootQs.length){endKahoot();return;}
+  var q=kahootQs[kahootIdx];
+  kahootAnswered=false;
+  document.getElementById('kProgress').textContent='Pregunta '+(kahootIdx+1)+' de '+kahootQs.length+' · Puntos: '+kahootScore;
+  document.getElementById('kQuestion').textContent=q.q;
+  var opts=document.getElementById('kOptions');
+  opts.innerHTML='';
+  q.opts.forEach(function(txt,i){
+    var btn=document.createElement('button');
+    btn.className='kopt';
+    btn.textContent=txt;
+    btn.style.background=kColors[i%4];
+    (function(idx){btn.onclick=function(){answerKahoot(idx);};})(i);
+    opts.appendChild(btn);
+  });
+  var fb=document.getElementById('kFeedback');
+  fb.style.display='none';
+  kahootTimeLeft=20;
+  document.getElementById('kTimer').textContent='⏱ '+kahootTimeLeft+'s';
+  clearInterval(kahootTimer);
+  kahootTimer=setInterval(function(){
+    kahootTimeLeft--;
+    document.getElementById('kTimer').textContent='⏱ '+kahootTimeLeft+'s';
+    if(kahootTimeLeft<=0){clearInterval(kahootTimer);if(!kahootAnswered)answerKahoot(-1);}
+  },1000);
+}
+function answerKahoot(idx){
+  if(kahootAnswered)return;
+  kahootAnswered=true;
+  clearInterval(kahootTimer);
+  var q=kahootQs[kahootIdx];
+  var correct=idx===q.ans;
+  var pts=correct?Math.max(100+kahootTimeLeft*5,100):0;
+  if(correct)kahootScore+=pts;
+  var fb=document.getElementById('kFeedback');
+  fb.style.display='block';
+  fb.style.background=correct?'#1a6b3c':'#6b1a1a';
+  fb.innerHTML=(correct?'✅ ¡Correcto! +'+pts+' puntos':'❌ Incorrecto')+'<br><small>'+q.exp+'</small>';
+  setTimeout(function(){kahootIdx++;showKahootQ();},3000);
+}
+function endKahoot(){
+  document.getElementById('kahootGame').style.display='none';
+  document.getElementById('kahootFinal').style.display='block';
+  var pct=Math.round(kahootScore/(kahootQs.length*225)*100);
+  document.getElementById('kFinalScore').innerHTML='🏆 '+kahootScore+' puntos<br><small style="font-size:1rem;color:#aaa">'+(pct>=80?'¡Excelente!':pct>=60?'¡Bien hecho!':'¡Sigue practicando!')+'</small>';
+}
+function resetKahoot(){
+  document.getElementById('kahootStart').style.display='block';
+  document.getElementById('kahootGame').style.display='none';
+  document.getElementById('kahootFinal').style.display='none';
+}
+
+// ==================== QUIZ (8 questions per category) ====================
+var quizData={
+ correlacion:[
+  {q:"'Quiero que ella _____ (venir).' Forma correcta:",opts:["viene","vendrá","venga","vino"],ans:2,exp:"Presente + que → Presente Subjuntivo: venga. (Affirmative present verb → present subjunctive)"},
+  {q:"'Si _____ (tener) tiempo, vendría.' Tipo 2 condicional:",opts:["tengo","tuviera","tendré","tenga"],ans:1,exp:"Si + Imperfecto Subjuntivo → Condicional (Type 2: hypothetical/unlikely). 'If I had time (but I don't), I would come.'"},
+  {q:"'Si _____ (estudiar) más, habrías aprobado.' Tipo 3:",opts:["estudiara","hubiera estudiado","estudias","estudié"],ans:1,exp:"Si + Pluscuamperfecto Subjuntivo → Condicional Perfecto (Type 3: counterfactual past). 'If you had studied more, you would have passed.'"},
+  {q:"'Te llamo cuando _____ (llegar).' ¿Indicativo o subjuntivo?",opts:["llegas","llegaste","llegues","llegarás"],ans:2,exp:"Cuando + future action → Subjuntivo. The arrival hasn't happened yet. 'I'll call you when you arrive.'"},
+  {q:"'Dijo que _____ (tener) mucho trabajo.' (Estilo indirecto)",opts:["tiene","tuvo","tenía","tendría"],ans:2,exp:"Presente → Imperfecto in reported speech (tense backshift). 'He said he WAS having a lot of work.' Presente→Imperfecto."},
+  {q:"'Quería que todos _____ (participar).' Forma correcta:",opts:["participan","participarán","participen","participaran"],ans:3,exp:"Pasado + que → Imperfecto Subjuntivo. 'She wanted everyone to participate.' Quería→participaran (backshift in subjunctive)."},
+  {q:"'Te llamo cuando _____ (llegar) ayer.' ¿Indicativo o subjuntivo?",opts:["llegues","hayas llegado","llegaste","llegaras"],ans:2,exp:"Cuando + past event → Indicativo. The action already happened. 'I called you when you ARRIVED yesterday.'"},
+  {q:"'Si _____ (tener) más dinero, compro ese coche.' (real/possible):",opts:["tuviera","tendría","tengo","tenga"],ans:2,exp:"Si + Presente Indicativo → Presente/Futuro (Type 1: real/possible). 'If I have money (possible), I buy the car.'"}
+ ],
+ pronombres:[
+  {q:"'Este regalo es para _____ .' (yo) — forma correcta:",opts:["yo","me","mí","mi"],ans:2,exp:"After prepositions, yo→mí (stressed form). 'This gift is for ME.' Note: mi (no accent) = possessive adjective."},
+  {q:"'Le doy el libro a ella.' → Con pronombres: '_____'",opts:["Lo le doy","Le lo doy","Se lo doy","Lo le do"],ans:2,exp:"CI le + CD lo → se lo. 'I give it to her.' Rule: when le/les precede lo/la/los/las, le/les→se."},
+  {q:"Pronombres átonos de CD (3ª persona femenino):",opts:["le, les","lo, los","la, las","me, te"],ans:2,exp:"Direct object pronouns 3rd person feminine: la (singular) = her/it; las (plural) = them. 'La vi en la tienda' (I saw her at the store)."},
+  {q:"'¿Puedes _____ el libro?' (darme) — posición correcta:",opts:["Puedes darme","Puedes me dar","¿Me puedes dar?","Puedes dar a mí"],ans:2,exp:"Unstressed pronouns can go BEFORE the conjugated verb (¿Me puedes dar?) OR attached to the infinitive (¿Puedes darme?). Both correct!"},
+  {q:"'Ella habla siempre de _____ misma.' (reflexivo tónico 3ª pers.)",opts:["ella","se","sí","si"],ans:2,exp:"Reflexive stressed pronoun after preposition: sí mismo/a. 'She always talks about HERSELF.' (sí, never ella in reflexive context)"},
+  {q:"Con preposición 'con' + yo: ¿cuál es la forma correcta?",opts:["con yo","con mí","conmigo","con me"],ans:2,exp:"Special contracted forms: con+yo=conmigo, con+tú=contigo, con+sí=consigo. These are fixed forms that cannot be separated."},
+  {q:"'Me compré un libro.' El 'me' aquí es:",opts:["Pronombre reflexivo","CI (a mí mismo)","CD","Sujeto"],ans:1,exp:"'Me compré un libro' = I bought myself a book. The 'me' here is the indirect object (CI) — it indicates the action is for the speaker's benefit."},
+  {q:"'Los vi en el parque.' ¿Qué reemplaza 'los'?",opts:["A ellos (CI)","Algo neutro","A ellos/ellas (CD masculino/mixto)","El artículo"],ans:2,exp:"'Los' = direct object pronoun (CD), 3rd person masculine plural. 'I saw THEM (masculine/mixed) in the park.'"}
+ ],
+ aunque:[
+  {q:"'Aunque _____ (llover) ahora, tengo que salir.' (ves que llueve)",opts:["llueva","lloviera","llueve","llovió"],ans:2,exp:"Known present fact → Indicativo. 'Even though it IS raining (I can see it), I have to go out.' Aunque+Indicativo = real fact."},
+  {q:"'Aunque _____ (llover) mañana, iremos.' (posibilidad futura)",opts:["llueve","llovió","llovía","llueva"],ans:3,exp:"Future possibility → Subjuntivo. 'Even IF it rains tomorrow (we don't know yet), we'll go.' Aunque+Subjuntivo = hypothesis."},
+  {q:"'Por más que _____, no lo conseguiré.' (yo/intentar)",opts:["intento","intentaré","intente","intentaba"],ans:2,exp:"'Por más que' ALWAYS takes the Subjuntivo. 'No matter how much I try, I won't manage it.'"},
+  {q:"'Aunque _____ (estar) cansado, siguió trabajando.' (pasado real)",opts:["esté","estuviera","estaba","está"],ans:2,exp:"Past known fact → Indicativo (imperfecto). 'Even though he WAS tired (fact in the past), he kept working.'"},
+  {q:"'Aunque no _____ (ser) fácil, lo intentaré.' (hipótesis futura)",opts:["es","era","sea","fuera"],ans:2,exp:"Future hypothesis → Presente Subjuntivo. 'Even if it ISN'T easy (I don't know yet), I'll try.'"},
+  {q:"'A pesar de _____ mucho tiempo, no llegamos.' — forma correcta:",opts:["esperar","esperamos","esperáramos","que espera"],ans:0,exp:"'A pesar de' is a preposition → followed by INFINITIVE (not subjunctive). 'Despite waiting a long time, we didn't arrive.'"},
+  {q:"'Aunque lo _____ (intentar) mil veces, no resulta.' (general truth)",opts:["intento","intente","intentaba","intenté"],ans:1,exp:"Subjuntivo after aunque when expressing a general/habitual hypothetical. 'Even if (you) try a thousand times, it doesn't work.'"},
+  {q:"'Por más dinero que _____ (tener), nunca es suficiente.' ",opts:["tiene","tenga","tenía","tuviera"],ans:1,exp:"Por más que (with noun) → Subjuntivo. 'No matter how much money (one) has, it's never enough.'"}
+ ],
+ subjuntivo:[
+  {q:"'Creo que el examen _____ (ser) fácil.' — modo correcto:",opts:["sea","fue","fuera","es"],ans:3,exp:"Affirmative 'creer que' → Indicativo. 'I think (affirmative) that the exam IS easy.' Positive belief → indicative."},
+  {q:"'No creo que el examen _____ (ser) fácil.' — modo correcto:",opts:["es","fue","era","sea"],ans:3,exp:"Negative 'no creer que' → Subjuntivo. 'I don't think the exam IS easy.' Negated belief/opinion → subjunctive."},
+  {q:"'Espero que _____ (hacer) buen tiempo mañana.'",opts:["hace","hará","haga","hizo"],ans:2,exp:"Esperar que → Subjuntivo (wish/hope). 'I hope (that) the weather will be good tomorrow.' haga = 3rd pers. pres. subj. of hacer."},
+  {q:"'Es importante que _____ (estudiar) todos los días.'",opts:["estudias","estudiarás","estudies","estudie"],ans:2,exp:"Impersonal expression (es importante que) → Subjuntivo. 'It's important that you study every day.' estudies = 2nd pers. pres. subj."},
+  {q:"'Pienso que ellos _____ (saber) la verdad.'",opts:["sepan","supieran","saben","sabrán"],ans:2,exp:"Affirmative 'pensar que' → Indicativo. 'I think they KNOW the truth.' Positive opinion → indicative verb."},
+  {q:"'No pienso que ellos _____ (saber) la verdad.'",opts:["saben","supieron","sabrán","sepan"],ans:3,exp:"Negative 'no pensar que' → Subjuntivo. sepan = 3rd pers. pres. subj. of saber."},
+  {q:"'¡Ojalá que _____ (ganar) nuestro equipo!'",opts:["gana","ganará","ganara","gane"],ans:3,exp:"Ojalá (que) → ALWAYS Subjuntivo. 'I hope our team wins!' gane = 3rd pers. pres. subj. of ganar. Ojalá expresses a strong wish."},
+  {q:"'¿Crees que _____ (venir) esta noche?' (doubt implied)",opts:["vendrá","viene","venga","vino"],ans:2,exp:"¿Crees que...? with doubt implied → Subjuntivo. 'Do you think he'll come tonight? (I doubt it).' venga = pres. subj."}
+ ],
+ prefijos:[
+  {q:"'Des-' en 'deshacer' significa:",opts:["Debajo de","Repetición","Negación o acción inversa","Antes de"],ans:2,exp:"Des- = negation or reverse of the action: deshacer (to undo), despeinar (to mess up hair), desconectar (to disconnect)."},
+  {q:"'-ísimo/-ísima' es un sufijo:",opts:["Diminutivo","Peyorativo","Superlativo absoluto","Aumentativo"],ans:2,exp:"The absolute superlative: caro→carísimo (very expensive), fácil→facilísimo (very easy). Equivalent to 'very/extremely' in English."},
+  {q:"'Casita' tiene el sufijo:",opts:["Peyorativo (-ucha)","Aumentativo (-azo)","Diminutivo (-ita)","Adverbial (-mente)"],ans:2,exp:"Casita = casa + -ita (diminutive suffix). Expresses smallness and often affection: little house, dear little house."},
+  {q:"¿Qué prefijo añadimos para indicar 'former' / 'que ha dejado de ser'?",opts:["re-","anti-","ex-","sub-"],ans:2,exp:"Ex- = former: exministro (former minister), exnovio (ex-boyfriend), expresidente (former president)."},
+  {q:"'Rápidamente' se forma con el sufijo:",opts:["-ismo","-ista","-mente","-ísimo"],ans:2,exp:"-mente forms manner adverbs from adjectives: rápido→rápidamente (quickly), feliz→felizmente (happily), lento→lentamente (slowly)."},
+  {q:"'Perrazo' tiene el sufijo aumentativo:",opts:["-ito","-illo","-ísimo","-azo"],ans:3,exp:"-azo/-aza is one of the main augmentative suffixes: perrazo (big dog), golpazo (big hit/blow), cañonazo (cannon shot)."},
+  {q:"'Anti-' en 'antibiótico' significa:",opts:["Debajo de","Contra / opposing","Antes de","Encima de"],ans:1,exp:"Anti- = against/opposing: antibiótico (antibiotic), antivirus, anticonstitucional (unconstitutional)."},
+  {q:"'Submarino' usa el prefijo 'sub-' que significa:",opts:["Sobre / encima","Entre / inter","Debajo de / inferior","Antes de / pre"],ans:2,exp:"Sub- = under/below: submarino (submarine), subterráneo (underground), subdesarrollado (underdeveloped)."}
+ ],
+ acentuacion:[
+  {q:"'Televisión' es una palabra:",opts:["Llana","Esdrújula","Aguda","Sobreesdrújula"],ans:2,exp:"Te-le-vi-SIÓN → stress on last syllable = AGUDA. Ends in -n → gets a tilde. 'te-le-vi-sión'"},
+  {q:"'Fácil' es una palabra:",opts:["Aguda","Esdrújula","Sobreesdrújula","Llana"],ans:3,exp:"FÁ-cil → stress on 2nd-to-last syllable = LLANA. Does NOT end in n/s/vowel (ends in -l) → gets a tilde."},
+  {q:"'Médico' es una palabra esdrújula. ¿Lleva tilde?",opts:["No, nunca","Solo en algunos contextos","Sí, siempre","Solo cuando hay ambigüedad"],ans:2,exp:"Esdrújulas ALWAYS get a tilde. Mé-di-co (stress on antepenúltima). No exceptions!"},
+  {q:"'País' lleva tilde porque:",opts:["Es aguda","Es esdrújula","Tiene una vocal débil tónica en hiato","Es llana que termina en s"],ans:2,exp:"Pa-ÍS: the stressed weak vowel 'i' next to another vowel (a) creates a HIATO and ALWAYS gets a tilde to break the potential diphthong."},
+  {q:"'Comió' lleva tilde porque es:",opts:["Esdrújula","Llana","Aguda terminada en vocal","Tiene hiato"],ans:2,exp:"Co-mió is aguda (stress on last syllable) AND ends in a vowel (stressed diphthong -ió) → needs tilde. Also involves diphthong resolution."},
+  {q:"'Árbol' lleva tilde porque es:",opts:["Aguda","Esdrújula","Llana sin n/s/vocal final","Sobreesdrújula"],ans:2,exp:"ÁR-bol = LLANA (stress on penúltima). Ends in -l (not n/s/vowel) → GETS a tilde. 'árbol' without tilde would look wrong."},
+  {q:"'AÚN' (con tilde) significa:",opts:["Incluso / even","Todavía / still-yet","Y (conjunction)","También / also"],ans:1,exp:"AÚN (with accent) = todavía = still/yet. 'Aún no ha llegado' (He still hasn't arrived). AUN (no accent) = incluso = even."},
+  {q:"'Tú' (con tilde) es:",opts:["Adjetivo posesivo (your)","Artículo","Pronombre personal sujeto (you)","Conjunción"],ans:2,exp:"TÚ (accent) = subject pronoun = you. 'Tú sabes la respuesta.' TU (no accent) = possessive adjective = your. 'Tu respuesta es correcta.'"}
+ ],
+ modismos:[
+  {q:"'Meter la pata' equivale en inglés a:",opts:["To put your foot down","To put your foot in it (make a blunder)","To kick the bucket","To pull someone's leg"],ans:1,exp:"'Meter la pata' = to put one's foot in it / to make an embarrassing mistake. '¡He metido la pata! Le llamé por el nombre de su ex.'"},
+  {q:"'Ponerse las pilas' significa:",opts:["Comprar pilas/baterías","Relajarse","Esforzarse y ponerse a trabajar","Cansarse mucho"],ans:2,exp:"'Ponerse las pilas' = to get one's act together, to buckle down. Lit: to put in (one's) batteries = to get energized and start working."},
+  {q:"'Dar en el blanco' significa:",opts:["Dar algo de color blanco","Acertar exactamente / hit the nail on the head","Cometer un error","Rendirse"],ans:1,exp:"'Dar en el blanco' = to hit the nail on the head / to get something exactly right. Lit: to hit the bullseye."},
+  {q:"'Estar al loro' significa:",opts:["Hablar mucho","Estar muy cansado","Estar atento / on the lookout","Estar enfermo"],ans:2,exp:"'Estar al loro' = to be on the ball / to keep watch / to stay alert. '¿Estás al loro? Puede venir la policía.'"},
+  {q:"'Ver todo de color de rosa' equivale a:",opts:["To see red (anger)","To see the world through rose-tinted glasses","To be color-blind","To be sad"],ans:1,exp:"'Ver todo de color de rosa' = to see life through rose-tinted glasses (excessive optimism). 'Desde que se enamoró, ve todo de color de rosa.'"},
+  {q:"'No tener ni pies ni cabeza' significa:",opts:["Ser muy torpe físicamente","No tener lógica ni sentido","Ser muy inteligente","Moverse muy rápido"],ans:1,exp:"'No tener ni pies ni cabeza' = to make no sense / to be incoherent. 'Tu explicación no tiene ni pies ni cabeza.'"},
+  {q:"'Dejar plantado/a' a alguien significa:",opts:["Plantar flores para alguien","No aparecer a una cita / to stand someone up","Abandonar un trabajo","Irse de viaje sin avisar"],ans:1,exp:"'Dejar plantado/a' = to stand someone up / to leave someone waiting. 'Me dejó plantada en el restaurante. Esperé dos horas.'"},
+  {q:"'Comerse el coco' equivale a:",opts:["Comer coco (coconut)","To overthink / to rack one's brain","Ser muy inteligente","Tener mucha hambre"],ans:1,exp:"'Comerse el coco' = to overthink, to obsess over something. 'Para de comerte el coco con eso, no tiene importancia.'"}
+ ],
+ siglas:[
+  {q:"¿Qué es una SIGLA?",opts:["Una palabra acortada con punto","Letras iniciales de varias palabras, se deletrea","Una palabra que se pronuncia como sigla","Una abreviatura con número"],ans:1,exp:"SIGLA = initial letters of multiple words, spelled letter by letter: O-N-U, F-B-I, P-I-B. No period after each letter."},
+  {q:"¿Qué es un ACRÓNIMO?",opts:["Una abreviatura con punto","Una sigla que se pronuncia como palabra normal","Nombre propio abreviado","Un prefijo"],ans:1,exp:"ACRÓNIMO = a sigla/abbreviation that is pronounced as a regular word: SIDA, NASA, UNESCO, OVNI, OTAN. You say the word, not the letters."},
+  {q:"'ONU' es una:",opts:["Abreviatura","Acrónimo","Sigla","Palabra compuesta"],ans:2,exp:"ONU es una SIGLA: Organización de las Naciones Unidas. Se deletrea letra por letra: O-N-U. No se pronuncia como palabra."},
+  {q:"'SIDA' es un:",opts:["Sigla (se deletrea)","Abreviatura (con punto)","Acrónimo (se pronuncia como palabra)","Prefijo"],ans:2,exp:"SIDA es un ACRÓNIMO: Síndrome de Inmunodeficiencia Adquirida. Se pronuncia como una sola palabra: SIDA."},
+  {q:"'Sr.' (punto al final) es una:",opts:["Sigla","Acrónimo","Abreviatura","Palabra compuesta"],ans:2,exp:"'Sr.' es una ABREVIATURA: Señor. Las abreviaturas llevan punto al final y se leen la palabra completa."},
+  {q:"¿Cuál de estos es un ACRÓNIMO (se pronuncia como palabra)?",opts:["ONU","ADN","PIB","OVNI"],ans:3,exp:"OVNI (Objeto Volador No Identificado / UFO) se pronuncia como palabra: 'OV-ni'. ONU, ADN, PIB son siglas que se deletrean."},
+  {q:"ADN en español equivale a _____ en inglés:",opts:["FDA","RNA","DNA","AFP"],ans:2,exp:"ADN = Ácido Desoxirribonucleico = DNA (Deoxyribonucleic Acid) in English. The order of initials changes across languages!"},
+  {q:"'p. ej.' es la abreviatura de:",opts:["Pequeño ejemplo","Por ejemplo","Página y ejemplo","Primer ejemplo"],ans:1,exp:"'p. ej.' = por ejemplo = for example (= 'e.g.' in English). It's an abbreviation (abreviatura) because it uses shortened letters with periods."}
+ ],
+ estilo:[
+  {q:"'Tengo mucho trabajo.' → Dijo que _____ mucho trabajo.",opts:["tiene","tuvo","tenía","ha tenido"],ans:2,exp:"Presente → Imperfecto in reported speech (tense backshift). 'He said he HAD a lot of work.' Always shift: Pres.→Imperf."},
+  {q:"'Vendré mañana.' → Dijo que _____ al día siguiente.",opts:["vendrá","vino","vendría","viene"],ans:2,exp:"Futuro → Condicional in reported speech. 'He said he WOULD COME the next day.' Also: mañana→al día siguiente."},
+  {q:"'¡Abre la ventana!' → Le _____ que _____ la ventana.",opts:["dijo/abra","pidió/abriera","ordenó/abrir","sugirió/abre"],ans:1,exp:"Imperativo → Imperfecto de Subjuntivo in reported speech. 'He told her to open the window.' → pidió/dijo + que + Imperf.Subj."},
+  {q:"'Llegué ayer.' → Dijo que _____ el día anterior.",opts:["llegó","llegaba","llega","había llegado"],ans:3,exp:"Pretérito Indefinido → Pluscuamperfecto in reported speech. 'He said he HAD ARRIVED the day before.' Also: ayer→el día anterior."},
+  {q:"'Estoy aquí.' → Dijo que estaba _____.",opts:["aquí","aquá","allí","acá"],ans:2,exp:"Time/place shifts in reported speech: aquí→allí. 'He said he was THERE.' The speaker's location reference changes."},
+  {q:"'Esta semana trabajo mucho.' → Dijo que _____ semana trabajaba mucho.",opts:["esta","aquella","esa","otra"],ans:2,exp:"'esta semana' → 'esa semana' in reported speech. Time expressions shift: esta→esa, hoy→ese día, ahora→entonces."},
+  {q:"'¿Cuándo llegas?' → Preguntó _____ llegaba.",opts:["si","cuándo","que cuándo","qué"],ans:1,exp:"Indirect question with question word: use same question word (cuándo) + shift tense. 'She asked WHEN he was arriving.'"},
+  {q:"'¿Vienes?' → Preguntó _____ iba.",opts:["que","si","cuándo","cómo"],ans:1,exp:"Yes/no questions in reported speech use 'si' (if/whether): 'She asked WHETHER/IF he was coming.' Preguntó si iba."}
+ ]
+};
+var currentQuizCat='correlacion',currentQuizIdx=0,quizAnswered=false;
+function startQuiz(cat,btn){
+  currentQuizCat=cat;currentQuizIdx=0;quizAnswered=false;
+  if(btn){document.querySelectorAll('.quiz-cat-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');}
+  showQuizQ();
+}
+function showQuizQ(){
+  var qs=quizData[currentQuizCat];
+  if(!qs||currentQuizIdx>=qs.length){
+    document.getElementById('qText').textContent='¡Completado! '+currentQuizIdx+'/'+qs.length+' preguntas terminadas.';
+    document.getElementById('qOpts').innerHTML='';
+    document.getElementById('qExplanation').style.display='none';
+    document.getElementById('qNextBtn').style.display='none';
+    document.getElementById('qRestartBtn').style.display='inline-block';
+    return;
+  }
+  var q=qs[currentQuizIdx];
+  quizAnswered=false;
+  document.getElementById('qInfo').textContent='Pregunta '+(currentQuizIdx+1)+' de '+qs.length;
+  document.getElementById('qText').textContent=q.q;
+  var container=document.getElementById('qOpts');
+  container.innerHTML='';
+  q.opts.forEach(function(txt,i){
+    var btn=document.createElement('button');
+    btn.className='qopt';btn.textContent=txt;
+    (function(idx){btn.onclick=function(){answerQuiz(idx);};})(i);
+    container.appendChild(btn);
+  });
+  document.getElementById('qExplanation').style.display='none';
+  document.getElementById('qNextBtn').style.display='none';
+  document.getElementById('qRestartBtn').style.display='none';
+}
+function answerQuiz(idx){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  var q=quizData[currentQuizCat][currentQuizIdx];
+  document.querySelectorAll('.qopt').forEach(function(b,i){
+    if(i===q.ans)b.classList.add('correct');
+    else if(i===idx&&idx!==q.ans)b.classList.add('wrong');
+    b.onclick=null;
+  });
+  var exp=document.getElementById('qExplanation');
+  exp.innerHTML='<strong>'+(idx===q.ans?'✅ ¡Correcto!':'❌ Incorrecto — La respuesta era: '+q.opts[q.ans])+'</strong><br>'+q.exp;
+  exp.style.display='block';
+  document.getElementById('qNextBtn').style.display='inline-block';
+}
+function nextQuizQ(){currentQuizIdx++;showQuizQ();}
+
+// ==================== PRACTICE ====================
+function checkFill(btnOrId){
+  var group;
+  if(typeof btnOrId==='string'){group=document.getElementById(btnOrId);}
+  else{group=btnOrId.closest('.fill-group')||btnOrId.closest('.card');}
+  if(!group)return;
+  group.querySelectorAll('input[data-ans]').forEach(function(inp){
+    var correct=inp.dataset.ans.trim().toLowerCase();
+    var val=inp.value.trim().toLowerCase();
+    inp.style.borderColor=val===correct?'#27ae60':(val===''?'#30363d':'#e74c3c');
+    inp.style.background=val===correct?'#1a3a1a':(val.length>0&&val!==correct?'#3a1a1a':'');
+  });
+}
+function toggleAns(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  el.style.display=el.style.display==='block'?'none':'block';
+}
+
+// ==================== TUTOR CHAT KB ====================
+var tutorKB=[
+  {k:['correlacion','correlación','sequence of tenses','tense sequence','si condicional','conditional'],r:'📚 <strong>Correlación Temporal / Sequence of Tenses:</strong><br>• Si + PRESENTE → FUTURO: "Si tengo tiempo, iré" (If I have time, I will go)<br>• Si + IMPERF. SUBJ → CONDICIONAL: "Si tuviera tiempo, iría" (If I had time, I would go)<br>• Si + PLUSC. SUBJ → COND. PERF.: "Si hubiera tenido tiempo, habría ido" (If I had had time, I would have gone)<br>• Pres./Futuro + que → PRES. SUBJ.: "Quiero que vengas"<br>• Pasado + que → IMPERF. SUBJ.: "Quería que vinieras"'},
+  {k:['cambios ortograficos','spelling changes','ortografía','car gar zar','quer'],r:'✏️ <strong>Cambios Ortográficos / Spelling Changes:</strong><br>• -CAR → -QU (before e): tocar→toqué, buscar→busqué<br>• -GAR → -GU (before e): llegar→llegué, pagar→pagué<br>• -ZAR → -C (before e): empezar→empecé, cruzar→crucé<br>• -GER/-GIR → J (before a/o): coger→cojo, dirigir→dirijo<br>• -GUIR → G (before a/o): seguir→sigo, distinguir→distingo<br>• vowel+-CER/-CIR → ZC (before o): conocer→conozco<br>• -UIR → adds Y: construir→construyo, huir→huyo'},
+  {k:['pronombres','pronouns','atono','átono','tonico','tónico','reflexivo','se lo','le lo'],r:'🔄 <strong>Pronombres / Pronouns:</strong><br>• TÓNICOS (stressed): sujeto y tras preposición: yo, tú, él, mí (not yo), ti (not tú), sí<br>• ÁTONOS CD: me, te, lo/la, nos, os, los/las<br>• ÁTONOS CI: me, te, le→SE, nos, os, les→SE<br>• ⚠️ le/les + lo/la → SE LO/LA: "Le doy el libro" → "Se lo doy"<br>• Con prep: conmigo, contigo, consigo (contracted forms)'},
+  {k:['aunque','por mas que','por más que','subjuntivo indicativo aunque','even though','even if'],r:'⚖️ <strong>Aunque / Por más que:</strong><br>• AUNQUE + INDICATIVO = hecho real y conocido (known fact): "Aunque llueve, salgo" (Even though it\'s raining, I\'m going out)<br>• AUNQUE + SUBJUNTIVO = hipótesis, posibilidad futura: "Aunque llueva, saldré" (Even if it rains, I\'ll go out)<br>• POR MÁS QUE + SUBJUNTIVO siempre: "Por más que intente, no puedo" (No matter how hard I try, I can\'t)'},
+  {k:['subjuntivo','subjunctive','opinion','opinión','no creo','no pienso'],r:'💭 <strong>Subjuntivo con Verbos de Opinión:</strong><br>• AFIRMATIVO + que → INDICATIVO: "Creo que ES verdad" (I think it IS true)<br>• NEGATIVO + que → SUBJUNTIVO: "No creo que SEA verdad" (I don\'t think it IS true)<br>• Always Subjuntivo: esperar que, querer que, es importante que, ojalá que, dudar que'},
+  {k:['prefijo','sufijo','prefix','suffix','aumentativo','diminutivo','peyorativo'],r:'📌 <strong>Prefijos y Sufijos / Prefixes and Suffixes:</strong><br>• Prefijos: a-/an-(not), anti-(against), des-(un/reverse), ex-(former), re-(again), sub-(under), super-/ultra-(over)<br>• Aumentativos: -azo/a (perrazo), -ón/-ona (sillón), -ote/-ota<br>• Diminutivos: -ito/-ita (casita), -illo/-illa, -ín/-ina<br>• Peyorativos: -ucho/-ucha (casucha), -uco/-uca<br>• Adverbios: -mente (rápidamente = quickly)<br>• Superlativo: -ísimo/-ísima (carísimo = very expensive)'},
+  {k:['estilo indirecto','reported speech','indirect speech','dijo que','backshift'],r:'💬 <strong>Estilo Indirecto / Reported Speech:</strong><br>• Presente → Imperfecto: "Tengo" → dijo que TENÍA<br>• Futuro → Condicional: "Vendré" → dijo que VENDRÍA<br>• Indefinido → Pluscuamperfecto: "Llegué" → dijo que HABÍA LLEGADO<br>• Imperativo → Imperf. Subj.: "¡Ven!" → le dijo que FUERA<br>• hoy→ese día · mañana→al día siguiente · aquí→allí · ahora→entonces'},
+  {k:['acentuacion','acentuación','accentuation','accent','aguda','llana','esdrujula','esdrújula'],r:'🔤 <strong>Acentuación / Accentuation:</strong><br>• AGUDA (last syllable stressed): tilde if ends in N, S, or vowel: salón ✓, café ✓, hotel ✗<br>• LLANA (2nd-to-last stressed): tilde if does NOT end in N, S, or vowel: árbol ✓, lápiz ✓, casa ✗<br>• ESDRÚJULA (3rd-to-last): ALWAYS tilde: médico ✓, rápido ✓<br>• HIATO (weak vowel tónica): ALWAYS tilde: país ✓, Raúl ✓'},
+  {k:['tilde diacritica','tilde diacrítica','diacritic','el/él','tu/tú','si/sí','mas/más'],r:'🔑 <strong>Tilde Diacrítica / Diacritical Accents:</strong><br>• él(pron.)≠el(art.) · tú(pron.)≠tu(poss.) · mí(pron.)≠mi(poss.) · sé(verb)≠se(pron.)<br>• sí(yes/reflexive)≠si(if) · dé(give)≠de(of) · té(tea)≠te(pron.) · más(more)≠mas(but)<br>• aún(todavía/still)≠aun(incluso/even) · ¿por qué?(why)≠porque(because)≠porqué(noun)'},
+  {k:['modismo','modismos','idiom','idioms','zunsun','zunsún','expresion','expresión'],r:'💬 <strong>Modismos / Idiomatic Expressions:</strong><br>• Meter la pata = to put one\'s foot in it (hacer un error)<br>• Ponerse las pilas = to get one\'s act together (ponerse a trabajar)<br>• Echar una mano = to lend a hand (ayudar)<br>• Írsele la olla = to go crazy (volverse loco)<br>• Dar en el blanco = to hit the nail on the head (acertar)<br>• Comerse el coco = to overthink<br>• Ver todo de color de rosa = rose-tinted glasses<br>→ ¡Ve a la sección "Modismos" para los 35+ modismos completos con inglés!'},
+  {k:['sigla','acrónimo','acronimo','abreviatura','abbreviation','onu','oms','sida'],r:'📋 <strong>Siglas, Acrónimos y Abreviaturas:</strong><br>• ABREVIATURA: letras reducidas, lleva punto, se lee la palabra completa: Sr., pág., etc.<br>• SIGLA: letras iniciales, sin punto, se deletrea: ONU (O-N-U), PIB, ADN<br>• ACRÓNIMO: sigla que se pronuncia como palabra: SIDA, NASA, UNESCO<br>ONU=UN · OMS=WHO · SIDA=AIDS · ADN=DNA · PIB=GDP · OVNI=UFO'},
+  {k:['gerundio','gerund','estar gerundio','progressive'],r:'🔧 <strong>Gerundio / Gerund:</strong><br>• Formación regular: -ar→ando (hablando), -er/-ir→iendo (comiendo, viviendo)<br>• Irregulares: poder→pudiendo · venir→viniendo · decir→diciendo · ir→yendo<br>• Uso principal: ESTAR + gerundio = progressive tense: "Estoy estudiando" (I am studying)<br>• Gerundio como adverbio: "Llegó corriendo" (She arrived running)'},
+  {k:['diptongo','hiato','triptongo','diphthong','hiatus'],r:'🔗 <strong>Diptongos e Hiatos:</strong><br>• DIPTONGO: 2 vowels in SAME syllable (VD+VF o VF+VD o VD+VD): ai-re, gua-po, deu-da<br>• VF = vocal fuerte (a, e, o) · VD = vocal débil (i, u)<br>• HIATO: 2 vowels in SEPARATE syllables: le-ón, pa-ís, Ra-úl, tea-tro<br>• ⚠️ Weak vowel (i/u) stressed next to another vowel → HIATO → ALWAYS gets tilde: pa-ÍS, Ra-ÚL, ba-ÚL'}
+];
+function normText(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function getBotReply(msg){
+  var norm=normText(msg);
+  var best=null,bestScore=0;
+  tutorKB.forEach(function(entry){
+    var score=0;
+    entry.k.forEach(function(kw){if(norm.indexOf(normText(kw))!==-1)score++;});
+    if(score>bestScore){bestScore=score;best=entry;}
+  });
+  if(best&&bestScore>0)return best.r;
+  return '🤔 Hmm, no tengo información específica sobre eso. Prueba preguntando sobre: <strong>correlación temporal, pronombres, aunque, subjuntivo, prefijos/sufijos, estilo indirecto, acentuación, modismos, siglas, diptongos</strong>.<br><em>Or in English: sequence of tenses, pronouns, reported speech, accentuation, idioms, abbreviations.</em>';
+}
+function sendChat(){
+  var inp=document.getElementById('chatInput');
+  var msg=inp.value.trim();if(!msg)return;
+  var box=document.getElementById('chatBox');
+  var um=document.createElement('div');um.className='msg-user';um.textContent=msg;box.appendChild(um);
+  var bm=document.createElement('div');bm.className='msg-bot';bm.innerHTML=getBotReply(msg);box.appendChild(bm);
+  box.scrollTop=box.scrollHeight;inp.value='';
+}
+window.addEventListener('load',function(){
+  loadDeck('correlacion');
+  startQuiz('correlacion',null);
+});
+</script>
+</body>
+</html>
